@@ -3738,83 +3738,202 @@ A política cambial, além de poder ser utilizada para estimular a produção de
     })();
   </script>
 
-<!-- ==================== MÓDULO DISCURSIVAS CGU (T01–T13) ==================== -->
+<!-- ==================== ABAS OBJETIVAS / DISCURSIVAS (T01–T13) ==================== -->
 <style>
+  /* Barra de abas superior Liquid Glass */
+  #cgu-top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    background: linear-gradient(180deg, rgba(12, 14, 22, 0.88) 0%, rgba(12, 14, 22, 0.55) 100%);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .cgu-seg {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 380px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  .cgu-seg-pill {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.92), rgba(79, 70, 229, 0.92));
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  body.modo-discursivas .cgu-seg-pill {
+    transform: translateX(100%);
+  }
+  .cgu-seg-btn {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    color: rgba(245, 245, 247, 0.72);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 9px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cgu-seg-btn.active {
+    color: #ffffff;
+  }
+
+  /* Transformação total da interface ao ativar Discursivas */
+  #modulo-discursivas {
+    display: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  body.modo-discursivas > *:not(#cgu-top-nav):not(#modulo-discursivas):not(script):not(style) {
+    display: none !important;
+  }
+  body.modo-discursivas #modulo-discursivas {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Workspace Discursivas — Liquid Glass */
   .disc-wrap {
     font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 300;
     color: #f5f5f7;
-    max-width: 860px;
-    margin: 24px auto;
-    padding: 0 14px 40px;
+    max-width: 880px;
+    margin: 18px auto 0;
+    padding: 0 14px calc(48px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
   }
   .disc-glass {
-    background: rgba(28, 30, 38, 0.72);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    background: rgba(26, 29, 39, 0.76);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 22px;
     padding: 20px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
     margin-bottom: 16px;
+  }
+  .disc-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .disc-chips::-webkit-scrollbar { display: none; }
+  .disc-chip {
+    flex: 0 0 auto;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e5e7eb;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .disc-chip.active {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border-color: rgba(147, 197, 253, 0.55);
+    color: #ffffff;
+  }
+  .disc-chip.scored:not(.active) {
+    border-color: rgba(74, 222, 128, 0.45);
+    color: #bbf7d0;
   }
   .disc-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
-  .disc-title { font-size: 1.25rem; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+  .disc-title {
+    font-size: 1.18rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.35;
+    color: #ffffff;
+  }
   .disc-pill {
-    font-size: 0.78rem;
-    padding: 5px 12px;
+    font-size: 0.76rem;
+    padding: 5px 11px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #e5e7eb;
+    color: #dbeafe;
   }
-  .disc-select {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(15, 17, 23, 0.85);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 0.95rem;
-    margin-bottom: 14px;
-  }
-  .disc-case {
-    font-size: 0.96rem;
-    line-height: 1.62;
-    color: #f3f4f6;
+  .disc-details {
     background: rgba(255, 255, 255, 0.05);
     border-left: 3px solid #60a5fa;
-    padding: 14px 16px;
-    border-radius: 12px;
+    border-radius: 14px;
+    padding: 12px 15px;
     margin-bottom: 14px;
   }
+  .disc-details summary {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .disc-details summary::-webkit-details-marker { display: none; }
+  .disc-case {
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: #f3f4f6;
+    margin-top: 10px;
+  }
   .disc-topics {
-    margin: 0 0 16px;
+    margin: 10px 0 4px;
     padding-left: 18px;
     line-height: 1.55;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     color: #e5e7eb;
   }
   .disc-topics li { margin-bottom: 6px; }
   .disc-textarea {
     width: 100%;
-    min-height: 240px;
+    min-height: 250px;
     padding: 14px;
     border-radius: 16px;
-    background: rgba(10, 12, 18, 0.78);
+    background: rgba(10, 12, 18, 0.82);
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.18);
     font-family: inherit;
     font-size: 0.96rem;
-    line-height: 1.6;
+    line-height: 1.62;
     resize: vertical;
     box-sizing: border-box;
   }
@@ -3822,9 +3941,19 @@ A política cambial, além de poder ser utilizada para estimular a produção de
   .disc-meta {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 0.8rem;
     color: #9ca3af;
     margin: 8px 2px 14px;
+  }
+  .disc-clear-link {
+    background: none;
+    border: none;
+    color: #fca5a5;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0;
   }
   .disc-actions {
     display: flex;
@@ -3833,11 +3962,11 @@ A política cambial, além de poder ser utilizada para estimular a produção de
   }
   .disc-btn {
     flex: 1 1 160px;
-    padding: 12px 16px;
+    padding: 13px 16px;
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.18);
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.93rem;
     font-weight: 500;
     cursor: pointer;
     transition: transform 0.15s ease, opacity 0.15s ease;
@@ -3846,7 +3975,7 @@ A política cambial, além de poder ser utilizada para estimular a produção de
   .disc-btn-primary {
     background: linear-gradient(135deg, #2563eb, #4f46e5);
     color: #ffffff;
-    border-color: rgba(147, 197, 253, 0.4);
+    border-color: rgba(147, 197, 253, 0.45);
   }
   .disc-btn-secondary {
     background: rgba(255, 255, 255, 0.08);
@@ -3860,14 +3989,14 @@ A política cambial, além de poder ser utilizada para estimular a produção de
     gap: 12px;
     padding: 16px;
     border-radius: 16px;
-    background: rgba(37, 99, 235, 0.16);
-    border: 1px solid rgba(96, 165, 250, 0.35);
+    background: rgba(37, 99, 235, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.4);
     margin-bottom: 14px;
   }
-  .disc-score-num { font-size: 2rem; font-weight: 500; color: #93c5fd; }
+  .disc-score-num { font-size: 2rem; font-weight: 500; color: #93c5fd; white-space: nowrap; }
   .disc-q-card {
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 14px;
     padding: 14px;
     margin-bottom: 10px;
@@ -3878,6 +4007,7 @@ A política cambial, além de poder ser utilizada para estimular a produção de
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     margin-bottom: 6px;
     font-weight: 500;
   }
@@ -3889,28 +4019,34 @@ A política cambial, além de poder ser utilizada para estimular a produção de
 
 <section id="modulo-discursivas" class="disc-wrap">
   <div class="disc-glass">
+    <div id="disc-chips" class="disc-chips" role="tablist" aria-label="Temas T01 a T13"></div>
+
     <div class="disc-header">
-      <h2 class="disc-title">Treino Discursivo CGU (T01–T13)</h2>
-      <span id="disc-badge-prova" class="disc-pill">Carregando...</span>
+      <h2 id="disc-title" class="disc-title">Carregando temas...</h2>
+      <span id="disc-badge-prova" class="disc-pill">CGU</span>
     </div>
 
-    <select id="disc-select" class="disc-select" aria-label="Selecionar tema discursivo"></select>
-
-    <div id="disc-case" class="disc-case"></div>
-    <p id="disc-cmd" style="margin:0 0 8px; font-weight:500; font-size:0.93rem;"></p>
-    <ol id="disc-topics" class="disc-topics"></ol>
+    <details id="disc-details" class="disc-details" open>
+      <summary>
+        <span>Caso Prático e Comando</span>
+        <span style="font-size:0.78rem; opacity:0.8;">tocar para recolher</span>
+      </summary>
+      <div id="disc-case" class="disc-case"></div>
+      <p id="disc-cmd" style="margin:12px 0 4px; font-weight:500; font-size:0.92rem; color:#ffffff;"></p>
+      <ol id="disc-topics" class="disc-topics"></ol>
+    </details>
 
     <textarea id="disc-textarea" class="disc-textarea"
-      placeholder="Redija sua resposta abordando todos os tópicos acima (pode usar o ditado por voz no iPhone)..."></textarea>
+      placeholder="Redija sua resposta abordando todos os tópicos acima (no iPhone, você pode usar o ditado por voz)..."></textarea>
 
     <div class="disc-meta">
       <span id="disc-counter">0 palavras • ~0 linhas</span>
-      <span id="disc-saved">Rascunho salvo localmente</span>
+      <button id="disc-btn-clear" class="disc-clear-link" type="button">Limpar rascunho</button>
     </div>
 
     <div class="disc-actions">
-      <button id="disc-btn-ia" class="disc-btn disc-btn-primary">Corrigir com IA (Cebraspe)</button>
-      <button id="disc-btn-espelho" class="disc-btn disc-btn-secondary">Ver Espelho e Modelo</button>
+      <button id="disc-btn-ia" class="disc-btn disc-btn-primary" type="button">Corrigir com IA (Cebraspe)</button>
+      <button id="disc-btn-espelho" class="disc-btn disc-btn-secondary" type="button">Ver Espelho e Modelo</button>
     </div>
   </div>
 
@@ -3920,10 +4056,44 @@ A política cambial, além de poder ser utilizada para estimular a produção de
 
 <script>
 (() => {
-  // 1) TROQUE PELA URL DO SEU WORKER APÓS PUBLICAR NA CLOUDFLARE:
-  const WORKER_URL = "https://corretor-cgu.walacew7.workers.dev";
+  // COLE AQUI A URL REAL DO SEU WORKER NA CLOUDFLARE:
+  const WORKER_URL = "https://corretor-cgu.walacew7.workers.dev/";
   const JSON_PATH = "./discursivas_cgu_13_temas.json";
+  const TAB_KEY = "cgu_active_tab";
 
+  // 1) Injeta a barra superior de abas no topo do <body>
+  const nav = document.createElement("nav");
+  nav.id = "cgu-top-nav";
+  nav.innerHTML = `
+    <div class="cgu-seg" role="tablist" aria-label="Modo de estudo">
+      <div class="cgu-seg-pill"></div>
+      <button id="tab-btn-obj" class="cgu-seg-btn active" type="button" role="tab">Objetivas</button>
+      <button id="tab-btn-disc" class="cgu-seg-btn" type="button" role="tab">Discursivas (13)</button>
+    </div>
+  `;
+  document.body.prepend(nav);
+
+  const btnObj = document.getElementById("tab-btn-obj");
+  const btnDisc = document.getElementById("tab-btn-disc");
+
+  function setTab(mode) {
+    const isDisc = mode === "discursivas";
+    document.body.classList.toggle("modo-discursivas", isDisc);
+    btnObj.classList.toggle("active", !isDisc);
+    btnDisc.classList.toggle("active", isDisc);
+    localStorage.setItem(TAB_KEY, mode);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  btnObj.addEventListener("click", () => setTab("objetivas"));
+  btnDisc.addEventListener("click", () => setTab("discursivas"));
+
+  // Restaura última aba aberta
+  if (localStorage.getItem(TAB_KEY) === "discursivas") {
+    setTab("discursivas");
+  }
+
+  // 2) Lógica do módulo de discursivas
   let temas = [];
   let atual = null;
 
@@ -3936,34 +4106,39 @@ A política cambial, além de poder ser utilizada para estimular a produção de
       const res = await fetch(JSON_PATH);
       if (!res.ok) throw new Error("Arquivo discursivas_cgu_13_temas.json não encontrado.");
       temas = await res.json();
-      renderSelect();
+      renderChips();
       selecionarTema(temas[0].id);
     } catch (e) {
-      $("disc-case").textContent = "Erro ao carregar temas discursivos: " + e.message;
+      $("disc-title").textContent = "Erro ao carregar temas";
+      $("disc-case").textContent = e.message;
     }
   }
 
-  function renderSelect() {
-    const sel = $("disc-select");
-    sel.innerHTML = temas.map(t => {
-      const notaSalva = localStorage.getItem(scoreKey(t.id));
-      const tag = notaSalva ? ` [${notaSalva}/10]` : "";
-      return `<option value="${t.id}">${t.codigo} · ${t.titulo}${tag}</option>`;
+  function renderChips() {
+    $("disc-chips").innerHTML = temas.map(t => {
+      const nota = localStorage.getItem(scoreKey(t.id));
+      const isActive = atual && atual.id === t.id;
+      const cls = `disc-chip${isActive ? " active" : ""}${nota ? " scored" : ""}`;
+      return `<button type="button" class="${cls}" data-id="${t.id}">${t.codigo}${nota ? ` · ${nota}` : ""}</button>`;
     }).join("");
-    sel.onchange = () => selecionarTema(sel.value);
+
+    $("disc-chips").querySelectorAll(".disc-chip").forEach(btn => {
+      btn.addEventListener("click", () => selecionarTema(btn.dataset.id));
+    });
   }
 
   function selecionarTema(id) {
     atual = temas.find(t => t.id === id);
     if (!atual) return;
-    $("disc-select").value = id;
+    renderChips();
+    $("disc-title").textContent = `${atual.codigo} · ${atual.titulo}`;
     $("disc-badge-prova").textContent = `${atual.prova} • ${atual.linhas_sugeridas}`;
     $("disc-case").textContent = atual.caso_pratico;
     $("disc-cmd").textContent = atual.comando;
-    $("disc-topics").innerHTML = atual.topicos_comando.map(x => `<li>${x.replace(/^\d+\.\s*/, "")}</li>`).join("");
+    $("disc-topics").innerHTML = atual.topicos_comando
+      .map(x => `<li>${x.replace(/^\d+\.\s*/, "")}</li>`).join("");
 
-    const saved = localStorage.getItem(draftKey(id)) || "";
-    $("disc-textarea").value = saved;
+    $("disc-textarea").value = localStorage.getItem(draftKey(id)) || "";
     atualizarContador();
     $("disc-result").classList.add("disc-hidden");
     $("disc-espelho-box").classList.add("disc-hidden");
@@ -3979,6 +4154,14 @@ A política cambial, além de poder ser utilizada para estimular a produção de
   $("disc-textarea").addEventListener("input", () => {
     if (!atual) return;
     localStorage.setItem(draftKey(atual.id), $("disc-textarea").value);
+    atualizarContador();
+  });
+
+  $("disc-btn-clear").addEventListener("click", () => {
+    if (!atual || !$("disc-textarea").value.trim()) return;
+    if (!confirm("Limpar o rascunho deste tema?")) return;
+    $("disc-textarea").value = "";
+    localStorage.removeItem(draftKey(atual.id));
     atualizarContador();
   });
 
@@ -3998,8 +4181,8 @@ A política cambial, além de poder ser utilizada para estimular a produção de
         </div>
       `).join("")}
       <h4 style="margin:16px 0 8px; font-weight:500;">Resposta-Modelo (10/10)</h4>
-      <div class="disc-case" style="border-left-color:#4ade80; white-space:pre-line;">${atual.resposta_modelo}</div>
-      <div style="font-size:0.82rem; color:#9ca3af;">Base normativa: ${atual.fundamentacao.join(" • ")}</div>
+      <div class="disc-case" style="padding:14px; border-radius:12px; background:rgba(74,222,128,0.08); border-left:3px solid #4ade80; white-space:pre-line;">${atual.resposta_modelo}</div>
+      <div style="font-size:0.82rem; color:#9ca3af; margin-top:10px;">Base normativa: ${atual.fundamentacao.join(" • ")}</div>
     `;
     box.classList.remove("disc-hidden");
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -4027,8 +4210,7 @@ A política cambial, além de poder ser utilizada para estimular a produção de
 
       const nota = Number(data.nota_total || 0).toFixed(2);
       localStorage.setItem(scoreKey(atual.id), nota);
-      renderSelect();
-      $("disc-select").value = atual.id;
+      renderChips();
 
       const badgeClass = (st = "") =>
         st.toLowerCase().includes("não") ? "disc-badge-erro" :
@@ -4038,7 +4220,7 @@ A política cambial, além de poder ser utilizada para estimular a produção de
       box.innerHTML = `
         <div class="disc-score-box">
           <div>
-            <div style="font-size:0.82rem; color:#93c5fd;">CORREÇÃO IA • ${data.conceito || ""}</div>
+            <div style="font-size:0.8rem; color:#93c5fd;">CORREÇÃO IA • ${data.conceito || ""}</div>
             <div style="font-size:0.95rem; margin-top:4px;">${data.resumo_geral || ""}</div>
           </div>
           <div class="disc-score-num">${nota}<span style="font-size:0.95rem; color:#9ca3af;">/10</span></div>
@@ -4070,6 +4252,7 @@ A política cambial, além de poder ser utilizada para estimular a produção de
   initDiscursivas();
 })();
 </script>
-<!-- ==================== FIM MÓDULO DISCURSIVAS ==================== -->
+<!-- ==================== FIM ABAS OBJETIVAS / DISCURSIVAS ==================== -->
+
 
 </body></html>
