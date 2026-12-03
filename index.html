@@ -3738,5 +3738,338 @@ A política cambial, além de poder ser utilizada para estimular a produção de
     })();
   </script>
 
+<!-- ==================== MÓDULO DISCURSIVAS CGU (T01–T13) ==================== -->
+<style>
+  .disc-wrap {
+    font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    color: #f5f5f7;
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 0 14px 40px;
+    box-sizing: border-box;
+  }
+  .disc-glass {
+    background: rgba(28, 30, 38, 0.72);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    margin-bottom: 16px;
+  }
+  .disc-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .disc-title { font-size: 1.25rem; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+  .disc-pill {
+    font-size: 0.78rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e5e7eb;
+  }
+  .disc-select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(15, 17, 23, 0.85);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+  .disc-case {
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: #f3f4f6;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #60a5fa;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .disc-topics {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    line-height: 1.55;
+    font-size: 0.93rem;
+    color: #e5e7eb;
+  }
+  .disc-topics li { margin-bottom: 6px; }
+  .disc-textarea {
+    width: 100%;
+    min-height: 240px;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(10, 12, 18, 0.78);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    resize: vertical;
+    box-sizing: border-box;
+  }
+  .disc-textarea:focus { outline: none; border-color: #60a5fa; }
+  .disc-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin: 8px 2px 14px;
+  }
+  .disc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .disc-btn {
+    flex: 1 1 160px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .disc-btn:active { transform: scale(0.98); }
+  .disc-btn-primary {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+    border-color: rgba(147, 197, 253, 0.4);
+  }
+  .disc-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f3f4f6;
+  }
+  .disc-btn:disabled { opacity: 0.55; cursor: wait; }
+  .disc-score-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(37, 99, 235, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    margin-bottom: 14px;
+  }
+  .disc-score-num { font-size: 2rem; font-weight: 500; color: #93c5fd; }
+  .disc-q-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    font-size: 0.91rem;
+    line-height: 1.55;
+  }
+  .disc-q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .disc-badge-ok { color: #4ade80; }
+  .disc-badge-parcial { color: #facc15; }
+  .disc-badge-erro { color: #f87171; }
+  .disc-hidden { display: none; }
+</style>
+
+<section id="modulo-discursivas" class="disc-wrap">
+  <div class="disc-glass">
+    <div class="disc-header">
+      <h2 class="disc-title">Treino Discursivo CGU (T01–T13)</h2>
+      <span id="disc-badge-prova" class="disc-pill">Carregando...</span>
+    </div>
+
+    <select id="disc-select" class="disc-select" aria-label="Selecionar tema discursivo"></select>
+
+    <div id="disc-case" class="disc-case"></div>
+    <p id="disc-cmd" style="margin:0 0 8px; font-weight:500; font-size:0.93rem;"></p>
+    <ol id="disc-topics" class="disc-topics"></ol>
+
+    <textarea id="disc-textarea" class="disc-textarea"
+      placeholder="Redija sua resposta abordando todos os tópicos acima (pode usar o ditado por voz no iPhone)..."></textarea>
+
+    <div class="disc-meta">
+      <span id="disc-counter">0 palavras • ~0 linhas</span>
+      <span id="disc-saved">Rascunho salvo localmente</span>
+    </div>
+
+    <div class="disc-actions">
+      <button id="disc-btn-ia" class="disc-btn disc-btn-primary">Corrigir com IA (Cebraspe)</button>
+      <button id="disc-btn-espelho" class="disc-btn disc-btn-secondary">Ver Espelho e Modelo</button>
+    </div>
+  </div>
+
+  <div id="disc-result" class="disc-glass disc-hidden"></div>
+  <div id="disc-espelho-box" class="disc-glass disc-hidden"></div>
+</section>
+
+<script>
+(() => {
+  // 1) TROQUE PELA URL DO SEU WORKER APÓS PUBLICAR NA CLOUDFLARE:
+  const WORKER_URL = "https://corretor-cgu.walacew7.workers.dev";
+  const JSON_PATH = "./discursivas_cgu_13_temas.json";
+
+  let temas = [];
+  let atual = null;
+
+  const $ = (id) => document.getElementById(id);
+  const draftKey = (id) => `cgu_disc_draft_${id}`;
+  const scoreKey = (id) => `cgu_disc_score_${id}`;
+
+  async function initDiscursivas() {
+    try {
+      const res = await fetch(JSON_PATH);
+      if (!res.ok) throw new Error("Arquivo discursivas_cgu_13_temas.json não encontrado.");
+      temas = await res.json();
+      renderSelect();
+      selecionarTema(temas[0].id);
+    } catch (e) {
+      $("disc-case").textContent = "Erro ao carregar temas discursivos: " + e.message;
+    }
+  }
+
+  function renderSelect() {
+    const sel = $("disc-select");
+    sel.innerHTML = temas.map(t => {
+      const notaSalva = localStorage.getItem(scoreKey(t.id));
+      const tag = notaSalva ? ` [${notaSalva}/10]` : "";
+      return `<option value="${t.id}">${t.codigo} · ${t.titulo}${tag}</option>`;
+    }).join("");
+    sel.onchange = () => selecionarTema(sel.value);
+  }
+
+  function selecionarTema(id) {
+    atual = temas.find(t => t.id === id);
+    if (!atual) return;
+    $("disc-select").value = id;
+    $("disc-badge-prova").textContent = `${atual.prova} • ${atual.linhas_sugeridas}`;
+    $("disc-case").textContent = atual.caso_pratico;
+    $("disc-cmd").textContent = atual.comando;
+    $("disc-topics").innerHTML = atual.topicos_comando.map(x => `<li>${x.replace(/^\d+\.\s*/, "")}</li>`).join("");
+
+    const saved = localStorage.getItem(draftKey(id)) || "";
+    $("disc-textarea").value = saved;
+    atualizarContador();
+    $("disc-result").classList.add("disc-hidden");
+    $("disc-espelho-box").classList.add("disc-hidden");
+  }
+
+  function atualizarContador() {
+    const txt = $("disc-textarea").value.trim();
+    const palavras = txt ? txt.split(/\s+/).length : 0;
+    const linhasAprox = Math.ceil(txt.length / 85);
+    $("disc-counter").textContent = `${palavras} palavras • ~${linhasAprox} linhas Cebraspe`;
+  }
+
+  $("disc-textarea").addEventListener("input", () => {
+    if (!atual) return;
+    localStorage.setItem(draftKey(atual.id), $("disc-textarea").value);
+    atualizarContador();
+  });
+
+  $("disc-btn-espelho").addEventListener("click", () => {
+    const box = $("disc-espelho-box");
+    if (!box.classList.contains("disc-hidden")) {
+      box.classList.add("disc-hidden");
+      return;
+    }
+    box.innerHTML = `
+      <h3 style="margin:0 0 12px; font-weight:500;">Espelho Oficial — ${atual.codigo}</h3>
+      ${atual.espelho.map(q => `
+        <div class="disc-q-card">
+          <div class="disc-q-top"><span>${q.id} · ${q.titulo}</span><span>${q.peso.toFixed(1)} pts</span></div>
+          <div><strong>Critério Pleno:</strong> ${q.criterio_pleno}</div>
+          <div style="margin-top:6px; color:#fca5a5;"><strong>Evite:</strong> ${q.erros_fatais}</div>
+        </div>
+      `).join("")}
+      <h4 style="margin:16px 0 8px; font-weight:500;">Resposta-Modelo (10/10)</h4>
+      <div class="disc-case" style="border-left-color:#4ade80; white-space:pre-line;">${atual.resposta_modelo}</div>
+      <div style="font-size:0.82rem; color:#9ca3af;">Base normativa: ${atual.fundamentacao.join(" • ")}</div>
+    `;
+    box.classList.remove("disc-hidden");
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  $("disc-btn-ia").addEventListener("click", async () => {
+    const resposta = $("disc-textarea").value.trim();
+    if (resposta.length < 30) {
+      alert("Escreva pelo menos um parágrafo curto (30+ caracteres) antes de corrigir.");
+      return;
+    }
+
+    const btn = $("disc-btn-ia");
+    btn.disabled = true;
+    btn.textContent = "Avaliando pelo espelho Cebraspe...";
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tema: atual, resposta })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Falha na correção.");
+
+      const nota = Number(data.nota_total || 0).toFixed(2);
+      localStorage.setItem(scoreKey(atual.id), nota);
+      renderSelect();
+      $("disc-select").value = atual.id;
+
+      const badgeClass = (st = "") =>
+        st.toLowerCase().includes("não") ? "disc-badge-erro" :
+        st.toLowerCase().includes("parcial") ? "disc-badge-parcial" : "disc-badge-ok";
+
+      const box = $("disc-result");
+      box.innerHTML = `
+        <div class="disc-score-box">
+          <div>
+            <div style="font-size:0.82rem; color:#93c5fd;">CORREÇÃO IA • ${data.conceito || ""}</div>
+            <div style="font-size:0.95rem; margin-top:4px;">${data.resumo_geral || ""}</div>
+          </div>
+          <div class="disc-score-num">${nota}<span style="font-size:0.95rem; color:#9ca3af;">/10</span></div>
+        </div>
+        ${(data.quesitos || []).map(q => `
+          <div class="disc-q-card">
+            <div class="disc-q-top">
+              <span>${q.id}</span>
+              <span class="${badgeClass(q.status)}">${q.status} (${Number(q.nota).toFixed(2)} / ${Number(q.peso).toFixed(1)})</span>
+            </div>
+            <div>${q.justificativa}</div>
+            ${q.o_que_faltou && q.o_que_faltou !== "Nada a acrescentar"
+              ? `<div style="margin-top:6px; color:#fde68a;"><strong>Ponto de atenção:</strong> ${q.o_que_faltou}</div>`
+              : ""}
+          </div>
+        `).join("")}
+        <div style="font-size:0.9rem; color:#93c5fd; margin-top:10px;"><strong>Próximo passo:</strong> ${data.dica_melhoria || ""}</div>
+      `;
+      box.classList.remove("disc-hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) {
+      alert("Erro ao corrigir com IA: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Corrigir com IA (Cebraspe)";
+    }
+  });
+
+  initDiscursivas();
+})();
+</script>
+<!-- ==================== FIM MÓDULO DISCURSIVAS ==================== -->
 
 </body></html>

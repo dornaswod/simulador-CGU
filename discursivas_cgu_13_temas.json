@@ -1,0 +1,744 @@
+[
+  {
+    "id": "disc-t01",
+    "codigo": "T01",
+    "titulo": "Execução orçamentária: limitação de empenho, créditos e restos a pagar",
+    "prova": "P3 — Situação-Problema / Peça Técnica",
+    "tipo_peca": "Nota Técnica de Auditoria",
+    "linhas_sugeridas": "Até 45 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Ao final do 2º bimestre de 2026, a avaliação bimestral revelou frustração significativa de arrecadação na União, ameaçando o cumprimento da meta de resultado primário. O Poder Executivo editou decreto de contingenciamento limitando em 20% o empenho e a movimentação financeira das dotações discricionárias de uma autarquia federal — que possuía R$ 100 milhões de dotação discricionária inicial e já havia empenhado R$ 55 milhões. Diante da restrição, o ordenador de despesas da autarquia adotou quatro providências: (i) incluiu parte da folha de pessoal efetivo no corte de 20% para preservar obras prioritárias; (ii) assinou novo contrato de R$ 30 milhões e emitiu ordem de serviço imediatamente, deixando o empenho para quando o contingenciamento fosse revisto; (iii) determinou o cancelamento de R$ 8 milhões de restos a pagar processados relativos a equipamentos entregues e atestados no ano anterior, para aliviar o limite de saques; e (iv) orientou o setor financeiro a aplicar R$ 12 milhões arrecadados com taxas de serviços em um banco privado de maior rentabilidade.",
+    "comando": "Na condição de Auditor Federal de Finanças e Controle da CGU, redija nota técnica analisando a situação apresentada e abordando, necessariamente, os seguintes aspectos:",
+    "topicos_comando": [
+      "1. Distinção entre contingenciamento e bloqueio, obrigações excluídas do corte e cálculo do saldo disponível para novos empenhos na autarquia.",
+      "2. Regularidade da assinatura do contrato com emissão de ordem de serviço sem prévio empenho à luz dos estágios da despesa pública.",
+      "3. Legalidade do cancelamento dos restos a pagar processados e impacto dos restos a pagar na programação financeira do exercício de pagamento.",
+      "4. Regularidade da orientação de aplicar receitas de serviços da autarquia federal em banco privado."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Contingenciamento x bloqueio, despesas protegidas e saldo para novos empenhos",
+        "peso": 3.0,
+        "criterio_pleno": "Identifica frustração de receita como gatilho do contingenciamento (limitação de empenho e movimentação financeira em até 30 dias após o bimestre, por ato próprio de cada Poder/MP, conforme LRF art. 9º), distinguindo-o do bloqueio (projeção de despesa primária acima do teto legal). Aponta ilegalidade de cortar folha de pessoal (obrigação constitucional/legal imune ao corte, ao lado do serviço da dívida, fundos de inovação/CT&I e ressalvas da LDO). Calcula corretamente o saldo para novos empenhos: limite pós-corte = R$ 100 mi - 20% = R$ 80 mi; saldo livre = R$ 80 mi - R$ 55 mi (já empenhado) = R$ 25 milhões.",
+        "criterio_parcial": "Identifica o gatilho ou a imunidade da folha de pessoal, mas omite a diferença para bloqueio ou erra/omite o cálculo do saldo de R$ 25 milhões.",
+        "erros_fatais": "Confundir bloqueio com contingenciamento; admitir corte na folha de pessoal; calcular saldo como R$ 45 milhões ou R$ 36 milhões."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Estágios da despesa e vedação à despesa sem prévio empenho",
+        "peso": 2.5,
+        "criterio_pleno": "Caracteriza a conduta como irregular por violar a ordem obrigatória dos estágios (empenho → liquidação → pagamento) e a vedação expressa de realizar despesa sem prévio empenho (art. 60 da Lei 4.320/1964), bem como o teto de créditos disponíveis (R$ 30 mi excede o saldo livre de R$ 25 mi). Ressalva que casos especiais podem dispensar apenas a nota de empenho, nunca o empenho em si.",
+        "criterio_parcial": "Aponta vedação de despesa sem empenho prévio, mas não menciona que o valor (R$ 30 mi) supera o limite disponível pós-corte (R$ 25 mi) ou omite a sequência obrigatória dos estágios.",
+        "erros_fatais": "Admitir a emissão da ordem de serviço com empenho posterior sob condição de descontingenciamento."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Impossibilidade de cancelar RP processados e impacto financeiro",
+        "peso": 2.5,
+        "criterio_pleno": "Distingue RP processados (liquidado menos pago — credor já cumpriu obrigação e tem direito líquido e certo) de RP não processados (empenhado menos liquidado, divididos em 'em liquidação' e 'a liquidar'). Demonstra que cancelar RP processados de entregas já atestadas é ilegal, fere a moralidade e configura enriquecimento ilícito da Administração. Reconhece que os RP integram a programação financeira e ocupam o limite de saques do exercício em que são pagos.",
+        "criterio_parcial": "Afirma que RP processados não podem ser cancelados, mas não os diferencia dos não processados nem aborda o impacto no limite de saques da programação financeira.",
+        "erros_fatais": "Admitir o cancelamento de RP processados para abrir espaço no limite financeiro."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Princípio da unidade de tesouraria e Conta Única no Banco Central",
+        "peso": 2.0,
+        "criterio_pleno": "Aponta irregularidade da aplicação em banco privado por violar o princípio da unidade de tesouraria/caixa (art. 56 da Lei 4.320/1964, vedada fragmentação em caixas especiais) e a regra constitucional de depósito das disponibilidades de caixa da União — inclusive autarquias federais — na Conta Única mantida no Banco Central (CF, art. 164, § 3º).",
+        "criterio_parcial": "Aponta a irregularidade de usar banco privado, mas cita apenas um dos fundamentos (unidade de caixa ou Banco Central).",
+        "erros_fatais": "Considerar lícita a aplicação em banco privado por se tratar de receita própria de serviços ou por gerar maior rentabilidade."
+      }
+    ],
+    "resposta_modelo": "1. O cenário descrito configura hipótese típica de contingenciamento (LRF, art. 9º), disparado pela frustração bimestral de receitas que ameaça a meta de resultado primário, impondo limitação de empenho (crédito) e de movimentação financeira (recurso) em até 30 dias por ato próprio de cada Poder/MP — distinto do bloqueio, que decorre de projeção de despesas primárias acima do limite legal. É ilegal incluir a folha de pessoal efetivo no corte, pois obrigações constitucionais e legais, serviço da dívida, fundos de inovação/CT&I e ressalvas da LDO são imunes à limitação, recaindo o ajuste exclusivamente sobre despesas discricionárias. Assim, com corte de 20% sobre R$ 100 milhões, o limite pós-corte passa a R$ 80 milhões; deduzidos os R$ 55 milhões já empenhados, o saldo disponível para novos empenhos é de R$ 25 milhões.\n2. A assinatura de contrato de R$ 30 milhões com emissão imediata de ordem de serviço sem empenho prévio é duplamente irregular: viola a sequência inalterável dos estágios da despesa (empenho, liquidação e pagamento) e a proibição legal de realizar despesa sem prévio empenho (Lei 4.320/1964, art. 60 — admitindo-se dispensa apenas da nota de empenho em casos especiais, jamais do empenho), além de extrapolar o limite disponível de R$ 25 milhões.\n3. É vedado cancelar os R$ 8 milhões em restos a pagar processados (despesas liquidadas e não pagas até 31/12). Diferentemente dos não processados (em liquidação ou a liquidar), nos processados o credor já entregou o objeto atestado e detém direito líquido e certo, de modo que o cancelamento viola a moralidade e configura enriquecimento ilícito. Embora os restos a pagar efetivamente ocupem o limite de saques da programação financeira no ano do pagamento, sua quitação deve ser gerida dentro do cronograma financeiro sem suprimi-los.\n4. Por fim, orientar a aplicação de receitas de serviços em banco privado rompe a unidade de tesouraria (Lei 4.320/1964, art. 56, que veda caixas especiais) e afronta o art. 164, § 3º, da Constituição, segundo o qual as disponibilidades de caixa da União — incluindo autarquias federais — devem permanecer depositadas na Conta Única no Banco Central.",
+    "fundamentacao": [
+      "CF/1988, art. 164, § 3º",
+      "LC nº 101/2000 (LRF), arts. 8º, 9º e 13",
+      "Lei nº 4.320/1964, arts. 36, 56, 58 a 63"
+    ]
+  },
+  {
+    "id": "disc-t02",
+    "codigo": "T02",
+    "titulo": "Controle interno, externo e social; art. 74; CGU e TCU",
+    "prova": "P2 — Questão Discursiva",
+    "tipo_peca": "Questão Discursiva",
+    "linhas_sugeridas": "Até 30 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Uma associação de moradores encaminhou denúncia ao Tribunal de Contas da União (TCU) e à Controladoria-Geral da União (CGU) relatando indícios de direcionamento e superfaturamento em convênio federal executado por uma entidade privada sem fins lucrativos conveniada a um ministério. Durante a auditoria da CGU, o dirigente do ministério recusou o acesso dos auditores à base eletrônica de pagamentos sob o argumento de que a entidade conveniada é privada, que as operações bancárias estariam protegidas por sigilo bancário e que a CGU não poderia fiscalizar nem interferir em decisões de gestão. Por fim, questionou se a própria equipe de auditoria interna da CGU poderia anular o convênio e aplicar multa aos responsáveis.",
+    "comando": "Com base na Constituição Federal e na arquitetura do controle na administração pública brasileira, redija texto dissertativo respondendo fundamentadamente aos seguintes questionamentos:",
+    "topicos_comando": [
+      "1. Legitimidade da associação para denunciar e alcance do dever de prestar contas e das competências constitucionais da CGU (art. 74 da CF) sobre a entidade privada conveniada.",
+      "2. Relação entre CGU e TCU (subordinação, dever de ciência sob pena de responsabilidade solidária e poderes do TCU diante de ilegalidade).",
+      "3. Limites da atuação do controle interno quanto a avaliar, apurar e sancionar (possibilidade ou não de a auditoria anular o ato ou aplicar multa).",
+      "4. Autonomia técnica do auditor, prerrogativa de acesso irrestrito a sistemas e alcance do sigilo bancário em operações financiadas com recursos públicos."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Controle social, dever de prestar contas e competências do art. 74 da CF",
+        "peso": 2.5,
+        "criterio_pleno": "Afirma a legitimidade constitucional de qualquer cidadão, partido, associação ou sindicato para denunciar irregularidades ao TCU (CF, art. 74, § 2º). Confirma o dever de prestar contas de qualquer pessoa jurídica privada que utilize ou administre dinheiros públicos (art. 70, parágrafo único). Enuncia as finalidades do sistema de controle interno (art. 74, I a IV: avaliar metas do PPA/programas/orçamentos, comprovar legalidade e avaliar eficiência/eficácia da gestão inclusive em entidades de direito privado, controlar operações de crédito/avais/garantias e apoiar o controle externo), destacando a CGU como órgão central do controle interno do Executivo federal.",
+        "criterio_parcial": "Reconhece a legitimidade da denúncia e o alcance sobre a entidade privada, mas descreve incompletamente as finalidades do art. 74 da CF.",
+        "erros_fatais": "Excluir entidades privadas conveniadas do alcance do controle interno ou negar legitimidade à associação."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Relação CGU x TCU, dever de comunicação solidária e sustação de ato",
+        "peso": 2.5,
+        "criterio_pleno": "Esclarece que não existe subordinação hierárquica entre controle interno (CGU) e externo (TCU), mas atuação integrada e apoio institucional. Destaca o dever dos responsáveis pelo controle interno de dar ciência ao TCU de qualquer irregularidade/ilegalidade sob pena de responsabilidade solidária (art. 74, § 1º). Explica que o TCU julga contas e aplica sanções (como multa proporcional ao dano), mas NÃO anula ato administrativo: fixa prazo para saneamento e, se descumprido, susta a execução do ato comunicando à Câmara e ao Senado.",
+        "criterio_parcial": "Menciona a ausência de subordinação e o dever de ciência sob responsabilidade solidária, mas omite o rito do TCU (prazo e sustação, sem anulação direta).",
+        "erros_fatais": "Afirmar que a CGU é subordinada ao TCU ou que o TCU anula diretamente o ato administrativo."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Distinção entre avaliar, apurar e sancionar na auditoria interna",
+        "peso": 2.5,
+        "criterio_pleno": "Distingue claramente avaliar (opinião independente sobre conformidade/desempenho e recomendações), apurar (investigar fatos com indícios para esclarecer autoria/materialidade/dano e remeter às instâncias competentes) e sancionar (aplicar penalidade em processo com contraditório e ampla defesa por autoridade legalmente competente). Conclui que a equipe de auditoria interna NÃO anula o convênio nem aplica multa diretamente — instrui, recomenda correções e encaminha indícios à correição/autoridade competente/TCU — e não substitui o gestor na tomada de decisões.",
+        "criterio_parcial": "Responde corretamente que a equipe de auditoria não anula nem multa, mas não diferencia conceitualmente avaliar, apurar e sancionar.",
+        "erros_fatais": "Atribuir à equipe de auditoria poder de anular o convênio ou aplicar sanções pecuniárias diretamente."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Autonomia técnica, acesso irrestrito e sigilo bancário (STF)",
+        "peso": 2.5,
+        "criterio_pleno": "Afirma que o auditor possui autonomia técnica (imparcialidade sem interferência no escopo, procedimentos, julgamento e comunicação) e prerrogativa de acesso irrestrito a sistemas, bancos de dados, processos e dependências, tendo como contrapartida o dever de sigilo profissional. Cita o entendimento do STF de que, embora o Tribunal de Contas não possa quebrar sigilo bancário, operações financiadas com recursos públicos não estão acobertadas pelo sigilo bancário, legitimando o compartilhamento de dados.",
+        "criterio_parcial": "Confirma o acesso irrestrito aos sistemas e o sigilo profissional, mas omite o entendimento do STF sobre recursos públicos e sigilo bancário.",
+        "erros_fatais": "Acolher a tese do dirigente de que o sigilo bancário impede acesso aos pagamentos feitos com verba do convênio."
+      }
+    ],
+    "resposta_modelo": "1. A denúncia apresentada pela associação de moradores é plenamente legítima, pois o art. 74, § 2º, da Constituição assegura a qualquer cidadão, partido político, associação ou sindicato o controle social mediante denúncia de irregularidades ao TCU (estendendo-se à LRF). Ademais, o fato de a conveniada ser pessoa jurídica de direito privado não a afasta do controle: pelo art. 70, parágrafo único, da CF, presta contas toda pessoa física ou jurídica, pública ou privada, que utilize ou gerencie dinheiros públicos. O sistema de controle interno — tendo a CGU como órgão central no Executivo federal — possui mandato constitucional (art. 74, I a IV) para avaliar metas do PPA, programas e orçamentos, comprovar a legalidade e avaliar a eficácia e eficiência inclusive da aplicação de recursos públicos por entidades privadas, controlar operações de crédito e apoiar o controle externo.\n2. Entre CGU e TCU inexiste relação de subordinação, prevalecendo cooperação e apoio recíproco. Contudo, os responsáveis pelo controle interno têm o dever constitucional de dar ciência ao TCU de qualquer irregularidade ou ilegalidade constatada, sob pena de responsabilidade solidária (art. 74, § 1º). Por sua vez, o TCU julga contas e aplica sanções previstas em lei (como multa proporcional ao dano), mas não anula atos administrativos: verificada ilegalidade, assina prazo para saneamento e, não atendido, susta a execução do ato comunicando à Câmara dos Deputados e ao Senado Federal.\n3. No controle interno, distinguem-se as funções de avaliar (emitir opinião técnica independente e recomendar melhorias), apurar (investigar fatos com indícios de ilegalidade quanto à autoria, materialidade e dano) e sancionar (impor penalidades mediante processo com contraditório e ampla defesa pela autoridade competente). Assim, a equipe de auditoria não substitui o gestor, não anula o convênio nem aplica multas diretamente, cabendo-lhe instruir evidências, recomendar medidas corretivas e encaminhar indícios às instâncias correcionais e ao TCU.\n4. Por fim, a recusa de acesso é indevida: o auditor goza de autonomia técnica e acesso irrestrito a sistemas, bases de dados e documentos (com dever correlato de sigilo profissional). Conforme jurisprudência do STF, embora o Tribunal de Contas não possa quebrar sigilo bancário, operações financiadas com recursos públicos não são protegidas por sigilo bancário, sendo legítimo o acesso e compartilhamento das informações.",
+    "fundamentacao": [
+      "CF/1988, arts. 70, 71 e 74",
+      "Jurisprudência STF (recursos públicos x sigilo bancário)",
+      "Lei nº 10.180/2001 / Referencial Técnico CGU"
+    ]
+  },
+  {
+    "id": "disc-t03",
+    "codigo": "T03",
+    "titulo": "Testes de auditoria, amostragem e achado",
+    "prova": "P3 — Situação-Problema / Peça Técnica",
+    "tipo_peca": "Peça Técnica de Auditoria",
+    "linhas_sugeridas": "Até 45 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Uma equipe de auditoria governamental foi designada para auditar os pagamentos de bolsas de pesquisa de uma fundação pública no exercício de 2025, utilizando uma base de dados extraída em outubro de 2025 (que deixou de fora os pagamentos de novembro e dezembro). Na fase de execução, a equipe verificou que os controles internos de conferência de frequência estavam ausentes e o risco inerente era alto; ainda assim, propôs concentrar o trabalho apenas em testes de controle e em observação direta dos servidores durante um dia de conferência, dispensando procedimentos substantivos. Para estimar o prejuízo total do ano, a equipe selecionou 80 processos por sorteio aleatório (amostra probabilística) e outros 20 processos escolhidos subjetivamente por apresentarem altos valores suspeitos (amostra dirigida), somou os erros encontrados nos 100 processos e projetou o percentual resultante sobre toda a população anual de pagamentos. Após a manifestação da unidade auditada contestando um dos achados com base em declarações internas assinadas pelo próprio gestor, a equipe pensou em alterar o programa de trabalho e mudar sua conclusão sem consultar o supervisor.",
+    "comando": "Como supervisor da equipe de auditoria, redija parecer técnico avaliando criticamente a metodologia adotada e orientando a equipe sobre os seguintes pontos:",
+    "topicos_comando": [
+      "1. Adequação da estratégia de testes (testes de controle x procedimentos substantivos) e limitações da técnica de observação e do recálculo diante do risco alto e controles ausentes.",
+      "2. Falhas técnicas na amostragem (população desatualizada e projeção conjunta da amostra probabilística com a amostra dirigida) e tratamento correto de cada uma.",
+      "3. Elementos constitutivos do achado de auditoria, requisitos da evidência e tratamento adequado da manifestação da unidade auditada baseada em documentos internos.",
+      "4. Papel do supervisor quanto a alterações no programa de trabalho, mudanças de opinião e requisitos técnicos das recomendações."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Testes de controle x procedimentos substantivos e técnicas de auditoria",
+        "peso": 2.5,
+        "criterio_pleno": "Demonstra que, diante de risco alto e controles internos fracos ou ausentes, é inadequado concentrar-se apenas em testes de controle: tornam-se indispensáveis os procedimentos substantivos (testes de detalhes e procedimentos analíticos substantivos) para verificar exatidão/validade das transações e dimensionar o impacto real. Explica que testes de controle avaliam desenho e efetividade operacional (se o processo merece confiança), mas não provam se cada pagamento individual foi devido. Aponta a limitação da observação (exige corroboração porque o observado tende a agir com maior cautela) e do recálculo (verifica exatidão matemática, mas não valida os dados-base), sugerindo técnicas mais confiáveis como confirmação externa e análise documental/CAATs.",
+        "criterio_parcial": "Identifica a necessidade de procedimentos substantivos no cenário de controles ausentes, mas omite as limitações da observação ou a distinção complementar entre os testes.",
+        "erros_fatais": "Aprovar a dispensa de procedimentos substantivos ou considerar a observação isolada suficiente."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Erros na amostragem (população incompleta e projeção indevida)",
+        "peso": 3.0,
+        "criterio_pleno": "Aponta dois vícios metodológicos graves: (1) divergência entre a população efetivamente amostrada (base até outubro) e a população sobre a qual se informa (ano todo), o que obriga a atualizar a base ou explicitar a restrição nas conclusões; (2) erro grave de somar e projetar resultados de amostra probabilística (80) e amostra não probabilística/dirigida (20), pois a dirigida concentra casos suspeitos e superestima o prejuízo. Orienta que apenas o resultado da amostra probabilística pode ser projetado (indicando precisão, intervalo de confiança, risco de amostragem e critérios), enquanto os 20 casos dirigidos devem ser tratados exclusivamente como achados individuais.",
+        "criterio_parcial": "Identifica apenas um dos dois vícios (população desatualizada ou mistura das amostras) ou deixa de indicar que os casos da amostra dirigida devem ser relatados individualmente.",
+        "erros_fatais": "Validar a projeção estatística sobre os 100 itens combinados ou generalizar resultados de amostra não probabilística."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Achado, evidência confiável e postura diante de documento interno",
+        "peso": 2.5,
+        "criterio_pleno": "Enumera os quatro elementos do achado: critério (parâmetro), condição (situação encontrada), causa (preferencialmente causa raiz) e efeito (consequência real ou potencial). Indica os requisitos da evidência (suficiente, confiável, fidedigna, relevante e útil) e que indícios isolados (evidência circunstancial) não sustentam achado. Orienta a manter ceticismo profissional frente às declarações internas da auditada — que em regra têm menor confiabilidade que fontes externas independentes —, verificando autenticidade e buscando corroboração externa atualizada antes de acolher a contestação.",
+        "criterio_parcial": "Lista os elementos do achado ou os atributos da evidência, mas não aborda a menor confiabilidade dos documentos internos nem o ceticismo/corroboração externa.",
+        "erros_fatais": "Aceitar automaticamente a declaração interna do gestor sem corroboração ou omitir elementos essenciais do achado."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Governança do trabalho (supervisor) e requisitos das recomendações",
+        "peso": 2.0,
+        "criterio_pleno": "Esclarece que o programa de trabalho é aprovado pelo supervisor e que qualquer alteração no programa, restrição ao escopo ou mudança de opinião após manifestação da auditada deve ser previamente debatida e aprovada pelo supervisor. Especifica que as recomendações devem atacar a causa raiz dos achados, ser viáveis, monitoráveis e endereçadas à autoridade competente, subsidiando o plano de ação dos gestores (ações, cronograma e responsáveis).",
+        "criterio_parcial": "Aponta a necessidade de aprovação do supervisor, mas omite os atributos das recomendações ou a distinção em relação ao plano de ação.",
+        "erros_fatais": "Permitir que a equipe altere o programa de trabalho ou mude conclusões sem ciência e concordância do supervisor."
+      }
+    ],
+    "resposta_modelo": "1. A estratégia proposta é tecnicamente inadequada. Os testes de controle avaliam desenho e efetividade operacional (confiabilidade do processo), enquanto os procedimentos substantivos (testes de detalhes e analíticos) verificam a validade, exatidão e magnitude das transações. Diante de risco inerente alto e controles de frequência ausentes, os procedimentos substantivos são indispensáveis para dimensionar o dano real. Além disso, a observação direta possui limitação intrínseca — quem sabe que está sendo observado age com mais cautela — exigindo corroboração por outras técnicas (como análise documental, confirmação externa independente ou técnicas assistidas por computador sobre a população). Da mesma forma, eventuais recálculos conferem apenas a aritmética, sem validar os dados de origem.\n2. Identificam-se duas falhas graves na amostragem. Primeiro, a população amostrada (base até outubro) é menor que a população objeto do relatório (exercício completo de 2025): se não for possível obter a base completa, tal limitação de escopo deve constar expressamente das conclusões. Segundo, é metodologicamente incorreto somar e projetar os 80 itens probabilísticos com os 20 da amostra dirigida pelo risco, pois esta concentra casos suspeitos e superestima o prejuízo. Apenas os resultados da amostra probabilística admitem projeção (divulgando-se plano amostral, risco assumido, precisão e intervalo de confiança); os 20 casos dirigidos devem ser reportados estritamente como achados individuais.\n3. Todo achado deve estruturar-se em quatro elementos — critério, condição, causa (preferencialmente causa raiz) e efeito — sustentados por evidências suficientes, confiáveis, fidedignas, relevantes e úteis (não bastando indícios isolados). Diante da manifestação da unidade auditada apoiada apenas em declarações internas do gestor, a equipe deve exercer ceticismo profissional, pois evidências produzidas pela própria auditada inspiram menor confiança que confirmações de terceiros independentes, exigindo verificação de autenticidade e corroboração externa antes de qualquer revisão.\n4. Por fim, a equipe não pode alterar autonomamente o programa de trabalho nem mudar opiniões sem anuência prévia do supervisor, a quem cabe aprovar o programa, avaliar restrições ao escopo e validar mudanças de conclusão. As recomendações finais deverão atacar a causa raiz, ser viáveis, monitoráveis e direcionadas à autoridade competente, orientando o plano de ação da gestão com responsáveis e prazos.",
+    "fundamentacao": [
+      "NBASP / ISSAI 100 e 300/400",
+      "Manual de Orientações Técnicas da CGU (MOT)",
+      "Referencial Técnico de Auditoria Interna Governamental"
+    ]
+  },
+  {
+    "id": "disc-t04",
+    "codigo": "T04",
+    "titulo": "Alteração contratual: aditivo, reequilíbrio e prorrogação",
+    "prova": "P3 — Situação-Problema / Peça Técnica",
+    "tipo_peca": "Parecer Técnico de Auditoria",
+    "linhas_sugeridas": "Até 45 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Um órgão público federal mantém contrato de serviço contínuo de manutenção predial com dedicação exclusiva de mão de obra, celebrado sob a Lei nº 14.133/2021 com vigência inicial de 5 anos e valor inicial atualizado de R$ 10 milhões. O contrato já recebeu um aditivo anterior de acréscimo quantitativo de 15% e sua matriz de riscos alocou expressamente ao contratado o risco de variação ordinária dos preços de insumos. No 5º ano, a contratada protocolou requerimento solicitando quatro medidas simultâneas em um único termo aditivo: (i) prorrogação sucessiva por mais 6 anos, alcançando 11 anos de vigência total; (ii) novo acréscimo quantitativo consensual de 20% do valor inicial atualizado, alegando que, por ser manutenção predial (equiparada à reforma) e haver concordância mútua, vigoraria o teto de 50% ou nenhum limite; (iii) revisão extraordinária para recompor a alta ordinária de materiais de pintura e, em paralelo, o impacto de novo tributo geral criado por lei superveniente; e (iv) repactuação dos custos de mão de obra vinculada à nova convenção coletiva do sindicato, exigindo termo aditivo prévio. Além disso, o gestor autorizou a empresa a iniciar a execução dos serviços acrescidos antes da assinatura do aditivo, sem justificativa registrada.",
+    "comando": "Na condição de Auditor da CGU, elabore parecer técnico examinando cada um dos pleitos e a conduta do gestor, abordando necessariamente:",
+    "topicos_comando": [
+      "1. Regularidade da prorrogação solicitada frente aos requisitos e ao limite máximo de vigência dos contratos contínuos na Lei nº 14.133/2021.",
+      "2. Legalidade do novo acréscimo quantitativo de 20%, analisando a natureza do serviço (manutenção x reforma), o caráter cumulativo dos aditivos e o argumento da consensualidade.",
+      "3. Análise dos dois pedidos de reequilíbrio (alta ordinária de insumos x criação de tributo por lei superveniente) à luz da matriz de riscos, da álea ordinária e do fato do príncipe.",
+      "4. Instrumento adequado para a repactuação (e sua data-base), formalização tempestiva do termo aditivo (incluindo publicação no PNCP) e diretrizes para recomendações proporcionais."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Requisitos e limite decenal de prorrogação de serviços contínuos",
+        "peso": 2.5,
+        "criterio_pleno": "Classifica corretamente o contrato como serviço contínuo (vigência inicial até 5 anos comprovada a vantagem econômica, confirmada anualmente a existência de crédito e vantagem). Aponta que a prorrogação sucessiva exige previsão no edital e atestado de vantajosidade de condições e preços, respeitado o teto absoluto de 10 anos de vigência total (prazo inicial + prorrogações). Conclui pela irregularidade de prorrogar por mais 6 anos (total de 11 anos), limitando eventual prorrogação a no máximo 5 anos adicionais.",
+        "criterio_parcial": "Identifica o limite máximo de 10 anos, mas omite requisitos como previsão editalícia, vantajosidade ou verificação anual de crédito.",
+        "erros_fatais": "Admitir vigência total de 11 anos ou afirmar que o teto de 10 anos conta apenas as prorrogações sem o prazo inicial."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Limites de acréscimo (25% x 50%), cumulação e consensualidade",
+        "peso": 2.5,
+        "criterio_pleno": "Afasta a equiparação à reforma: manutenção predial contínua é serviço comum (limite de 25%), pois o teto de 50% aplica-se apenas a acréscimos em reforma de edifício ou equipamento. Demonstra o cômputo cumulativo dos acréscimos sobre o valor inicial atualizado (15% anterior + 20% novo = 35% > 25%, restando margem máxima de 10%). Esclarece que acréscimo quantitativo não se enquadra nas alterações por acordo e permanece submetido ao limite legal mesmo com concordância do contratado (vedada também a transfiguração do objeto).",
+        "criterio_parcial": "Aponta o limite de 25% e a soma de 35%, mas não refuta o argumento da reforma ou da consensualidade.",
+        "erros_fatais": "Aplicar o limite de 50% à manutenção predial ou admitir ultrapassar 25% mediante acordo entre as partes."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Matriz de riscos, álea ordinária e fato do príncipe",
+        "peso": 2.5,
+        "criterio_pleno": "Separa os dois pedidos de reequilíbrio (CF, art. 37, XXI): (a) INDEFERE a revisão para a alta ordinária de insumos de pintura, pois integra a álea ordinária suportada pelo contratado e foi expressamente alocada a ele na matriz de riscos (com renúncia aos riscos assumidos); (b) DEFERE a revisão (via termo aditivo, pedida na vigência e antes da prorrogação) quanto ao tributo geral superveniente, caracterizado como fato do príncipe (medida estatal geral com reflexo indireto, exceção expressa mesmo havendo matriz de riscos), limitada estritamente à proporção do impacto comprovado.",
+        "criterio_parcial": "Acerta o desfecho de apenas um dos eventos ou não articula a exceção legal da variação tributária frente à matriz de riscos.",
+        "erros_fatais": "Conceder revisão para alta ordinária de insumos alocada na matriz ou negar recomposição pelo fato do príncipe tributário."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Repactuação por apostila, formalização do aditivo e recomendações",
+        "peso": 2.5,
+        "criterio_pleno": "Explica que a repactuação aplica-se a serviços contínuos com dedicação exclusiva de mão de obra, exige requerimento + planilha analítica e interregno mínimo de 1 ano (custos de mão de obra vinculados ao acordo/convenção/dissídio coletivo; custos de mercado vinculados à data da proposta), dispensando termo aditivo por se registrar via simples APOSTILA. Aponta irregularidade da execução prévia sem justificativa (o aditivo deve ser assinado antes da execução; só excepcionalmente, com justificativa prévia, admite-se formalização em até 1 mês), destacando que a divulgação no PNCP é condição de eficácia. Propõe recomendações proporcionais focadas nas causas: manter o serviço regular, corrigir excessos e apurar condutas irregulares.",
+        "criterio_parcial": "Indica apostila para repactuação e irregularidade da execução antecipada sem justificativa, mas omite a regra da exceção de 1 mês, a eficácia pelo PNCP ou os parâmetros da repactuação.",
+        "erros_fatais": "Exigir termo aditivo obrigatório para repactuação ou considerar regular a execução antecipada sem justificativa."
+      }
+    ],
+    "resposta_modelo": "1. Embora contratos de serviços contínuos possam nascer com vigência de até 5 anos (comprovada a vantagem econômica e verificada anualmente a disponibilidade de crédito e a manutenção da vantagem), a Lei nº 14.133/2021 impõe o teto absoluto de 10 anos de vigência total, somando prazo inicial e prorrogações sucessivas (condicionadas a previsão no edital e atestado de vantajosidade). Logo, prorrogar por mais 6 anos (totalizando 11 anos) é irregular, podendo o ajuste ser prorrogado por, no máximo, mais 5 anos.\n2. O pedido de acréscimo quantitativo de 20% igualmente extrapola o limite legal. Manutenção predial contínua configura serviço e não se confunde com reforma de edifício ou equipamento, de modo que incide o teto de 25% (e não 50%) sobre o valor inicial atualizado. Como o limite soma todos os acréscimos acumulados, o novo pedido elevaria o total a 35% (15% + 20%), restando margem máxima de 10%. Ademais, a concordância da contratada não afasta o teto legal, pois o acréscimo quantitativo não figura nas hipóteses de alteração consensual sem limite e não pode transfigurar o objeto.\n3. Quanto ao reequilíbrio econômico-financeiro (CF, art. 37, XXI), os dois fundamentos merecem soluções opostas. A alta ordinária de materiais de pintura integra a álea ordinária do negócio e foi alocada ao contratado na matriz de riscos, que vincula as partes e afasta revisão. Diversamente, a criação de novo tributo geral por lei superveniente caracteriza fato do príncipe — exceção legal expressa à matriz de riscos —, autorizando a revisão por termo aditivo (requerida durante a vigência e antes da prorrogação) estritamente na proporção do impacto comprovado.\n4. A repactuação dos custos de mão de obra (exigindo requerimento, planilha detalhada, interregno mínimo de 1 ano e vinculação à convenção coletiva — ficando custos de mercado vinculados à proposta) decorre de evento previsível e dispensa termo aditivo, formalizando-se por simples apostila. Por fim, é irregular autorizar execução de acréscimo antes do aditivo sem justificativa (a regra exige assinatura prévia, admitindo-se formalização em até 1 mês apenas diante de necessidade justificada, sendo a divulgação no PNCP condição de eficácia). Recomenda-se, de forma proporcional, preservar o serviço essencial dentro dos limites legais (até 10 anos e até 10% de acréscimo), adequar os instrumentos (apostila x aditivo) e apurar a responsabilidade pela execução sem cobertura contratual.",
+    "fundamentacao": [
+      "CF/1988, art. 37, XXI",
+      "Lei nº 14.133/2021, arts. 94, 103, 106, 107, 124, 125, 130, 131, 132, 135 e 136"
+    ]
+  },
+  {
+    "id": "disc-t05",
+    "codigo": "T05",
+    "titulo": "Unidade de auditoria interna: avaliação, consultoria e apuração",
+    "prova": "P3 — Situação-Problema / Peça Técnica",
+    "tipo_peca": "Nota Técnica / Resposta Situacional",
+    "linhas_sugeridas": "Até 45 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "A Diretoria de Administração de um ministério encaminhou solicitação à Unidade de Auditoria Interna Governamental (UAIG) pedindo um serviço de consultoria para redesenhar os controles internos do setor de compras e solicitando, ao final, que a própria UAIG emitisse parecer vinculante de 'sim ou não' autorizando uma contratação emergencial específica e assumisse a aprovação mensal da matriz de riscos do setor. Para liderar o trabalho, cogitou-se designar um auditor que, até 14 meses atrás, havia sido o chefe do referido setor de compras. Durante as reuniões iniciais de facilitação, a equipe deparou-se com fortes indícios documentais de fracionamento deliberado de despesas com notas fiscais simuladas envolvendo um servidor efetivo. O diretor pressionou reservadamente o titular da UAIG para não registrar o fato nem comunicá-lo a terceiros, sugerindo que a própria auditoria enquadrasse o servidor em crime e aplicasse pena de suspensão de 45 dias internamente.",
+    "comando": "Com fundamento nos referenciais técnicos da atividade de auditoria interna governamental, na Constituição Federal e no regime disciplinar federal, elabore nota técnica analisando:",
+    "topicos_comando": [
+      "1. Diferença entre avaliação, consultoria (e suas modalidades) e apuração, bem como os limites da consultoria diante dos pedidos da Diretoria (autorização 'sim ou não' e assunção da matriz de riscos).",
+      "2. Impedimento de objetividade do auditor cogitado, tratamento da interferência/pressão sofrida pelo titular da UAIG e regras para eventual auditoria posterior sobre área que recebeu consultoria.",
+      "3. Diferença entre erro e fraude, tratamento técnico dos indícios surgidos no curso da consultoria (papel do supervisor e apuração preliminar) e dever constitucional perante o TCU.",
+      "4. Segregação de papéis entre auditoria, correição e autoridade disciplinar, enquadramento do procedimento cabível para suspensão superior a 30 dias e garantias constitucionais."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Avaliação, consultoria, apuração e limites da consultoria",
+        "peso": 2.5,
+        "criterio_pleno": "Distingue avaliação (emissão de opinião independente baseada em riscos, partindo da presunção de legalidade para descobrir problemas), consultoria (assessoramento, treinamento e facilitação a pedido da gestão que já conhece o problema, com escopo acordado e formalizado) e apuração (averiguação de atos ilegais/irregulares — competência dos órgãos do SCI; UAIG singular só por normativo ou decisão da alta administração). Recusa os dois pedidos impróprios: a consultoria (assessoramento/facilitação) não responde 'posso fazer?'/'sim ou não' nem assume o gerenciamento de riscos, responsabilidade exclusiva da gestão.",
+        "criterio_parcial": "Distingue avaliação e consultoria e recusa a assunção de gestão, mas omite as modalidades da consultoria ou a distinção da atividade de apuração.",
+        "erros_fatais": "Admitir que a UAIG emita autorização vinculante ou assuma a aprovação contínua da matriz de riscos."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Objetividade (quarentena de 24 meses), autonomia técnica e auditoria pós-consultoria",
+        "peso": 2.5,
+        "criterio_pleno": "Afasta a designação do auditor por impedimento individual de objetividade: o auditor deve abster-se de atuar/auditar operações com as quais teve envolvimento nos últimos 24 meses (14 meses < 24 meses — ameaça de autorrevisão/familiaridade). Aponta que a pressão reservada do diretor viola a autonomia técnica e deve ser formalmente comunicada à alta administração (e ao conselho, se houver). Esclarece que auditar área que recebeu consultoria é possível apenas se a natureza da consultoria não comprometer a objetividade e mediante salvaguardas na alocação (rodízio e supervisão próxima).",
+        "criterio_parcial": "Identifica o impedimento de 24 meses e o dever de reportar a interferência, mas omite as salvaguardas para auditoria pós-consultoria.",
+        "erros_fatais": "Permitir a atuação do ex-chefe do setor de compras após 14 meses ou acatar o silêncio pedido pelo diretor."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Erro x fraude, tratamento de indícios durante consultoria e comunicação ao TCU",
+        "peso": 2.5,
+        "criterio_pleno": "Diferencia erro (ato não intencional por imperícia, desconhecimento ou omissão — tratado via recomendações) de fraude (ato intencional marcado por desonestidade/dissimulação — como notas fiscais simuladas). Explica o fluxo dos indícios: levar imediatamente ao supervisor, que avalia suspender/interromper a consultoria, determinar apuração preliminar (confronto com dados/sistemas sob critério de pessoa prudente e treinada, documentando proposta de atuação) e encaminhar às instâncias competentes. Cita o art. 74, § 1º, da CF: dever de dar ciência ao TCU sob pena de responsabilidade solidária.",
+        "criterio_parcial": "Diferencia erro de fraude e menciona comunicação ao TCU, mas omite a atuação do supervisor sobre suspensão da consultoria e apuração preliminar.",
+        "erros_fatais": "Manter a consultoria ignorando a fraude ou omitir a ciência obrigatória ao TCU."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Segregação de papéis (auditoria x correição x autoridade) e rito do PAD",
+        "peso": 2.5,
+        "criterio_pleno": "Separa rigorosamente os papéis: a auditoria delimita fatos, analisa dados e resguarda evidências sob enfoque administrativo (NÃO faz enquadramento penal nem aplica sanções); a unidade de correição investiga; e a autoridade competente decide instaurar e julgar o processo disciplinar. Demonstra que suspensão superior a 30 dias (45 dias) exige obrigatoriamente Processo Administrativo Disciplinar (PAD — instauração, inquérito e julgamento perante comissão), nunca mera sindicância punitiva, assegurados o contraditório e a ampla defesa (CF, art. 5º, LV).",
+        "criterio_parcial": "Afirma que a auditoria não aplica penas e que cabe PAD para 45 dias, mas não separa claramente os três papéis nem cita as fases/garantias constitucionais.",
+        "erros_fatais": "Permitir que a UAIG faça enquadramento penal ou aplique suspensão de 45 dias, ou admitir sindicância punitiva para suspensão > 30 dias."
+      }
+    ],
+    "resposta_modelo": "1. A auditoria interna governamental compreende atividades independentes e objetivas de avaliação (exame de evidências a partir do planejamento por riscos, sob presunção de legalidade, para identificar problemas e emitir opinião independente) e consultoria (assessoramento, treinamento e facilitação demandados pela gestão, com objetivo e escopo formalizados conjuntamente), distintas da apuração (investigação de atos ilegais/irregulares — competência dos órgãos do SCI, exercida por UAIG singular apenas mediante normativo ou decisão da alta administração). Embora a facilitação para redesenhar controles seja cabível, a UAIG deve recusar a emissão de autorização 'sim ou não' e a aprovação mensal da matriz de riscos, pois a consultoria não substitui a decisão exclusiva nem o gerenciamento de riscos do gestor.\n2. O auditor cogitado está impedido de atuar: para preservar a objetividade contra ameaças de autorrevisão e familiaridade, o profissional deve abster-se de auditar operações nas quais teve envolvimento nos últimos 24 meses (no caso, decorreram apenas 14 meses). Quanto à pressão reservada do diretor, trata-se de interferência indevida na autonomia técnica, que deve ser comunicada à alta administração (e ao conselho, se houver). Eventual auditoria futura sobre a área consultada somente será admitida se preservada a objetividade e adotadas salvaguardas como rodízio de equipe e supervisão próxima.\n3. Notas fiscais simuladas e fracionamento deliberado indiciam fraude (ato intencional com dissimulação/desonestidade), e não mero erro não intencional (sanável por recomendações). Surgindo o indício durante a consultoria, a equipe deve reportá-lo ao supervisor, a quem compete decidir sobre a suspensão/interrupção do serviço, conduzir apuração preliminar documentada (testando se uma pessoa prudente acreditaria na ocorrência) e encaminhar às instâncias competentes. Ademais, pelo art. 74, § 1º, da CF, os responsáveis pelo controle interno devem dar ciência da irregularidade ao TCU, sob pena de responsabilidade solidária.\n4. Por fim, é vedado à auditoria enquadrar condutas criminalmente ou aplicar sanções: a auditoria delimita fatos e resguarda evidências sob enfoque administrativo; a correição conduz a investigação correcional; e a autoridade competente instaura e julga o processo disciplinar. Como a penalidade cogitada supera 30 dias de suspensão (45 dias), é obrigatório o Processo Administrativo Disciplinar (PAD — instauração, inquérito e julgamento), garantidos o contraditório e a ampla defesa (CF, art. 5º, LV).",
+    "fundamentacao": [
+      "CF/1988, arts. 5º, LV, e 74, II e § 1º",
+      "IN SFC/CGU nº 3/2017 (Referencial Técnico)",
+      "Lei nº 8.112/1990, arts. 143, 146 e 151"
+    ]
+  },
+  {
+    "id": "disc-t06",
+    "codigo": "T06",
+    "titulo": "Execução do contrato e obra: medição, pagamento e recebimento",
+    "prova": "P3 — Situação-Problema / Peça Técnica",
+    "tipo_peca": "Relatório / Nota Técnica de Auditoria",
+    "linhas_sugeridas": "Até 45 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Em auditoria sobre a construção de um hospital público federal (com 75% de execução física concluída e garantia contratual vigente), a equipe da CGU constatou os seguintes fatos: (i) o fiscal do contrato atestou duas medições confiando exclusivamente nos boletins elaborados pela construtora, sem vistoria em campo, resultando no pagamento de R$ 2 milhões por revestimentos não executados; (ii) em ala já objeto de recebimento definitivo há 18 meses, surgiram rachaduras estruturais graves por uso de concreto fora da especificação, e a empreiteira alegou que o recebimento definitivo e a fiscalização do órgão a exoneraram de qualquer responsabilidade; (iii) diante da controvérsia sobre um novo lote de R$ 3 milhões — no qual R$ 2,2 milhões são incontroversos e R$ 800 mil são questionados —, o gestor bloqueou o pagamento integral e, paralelamente, atrasou há 75 dias contados da nota fiscal o pagamento de outra parcela regular para priorizar um fornecedor comum fora da ordem cronológica sem justificativa; e (iv) a assessoria sugeriu anular imediatamente o contrato sem avaliar custos de deterioração e retomada.",
+    "comando": "Elabore nota técnica de auditoria analisando juridicamente e tecnicamente o caso, contemplando necessariamente:",
+    "topicos_comando": [
+      "1. Caracterização do superfaturamento (quantidade x qualidade), irregularidade na liquidação pelo fiscal e responsabilidade da contratada na ala com recebimento definitivo há 18 meses.",
+      "2. Regras de recebimento provisório e definitivo, tratamento da parcela incontroversa (R$ 2,2 milhões) e ilegalidade da quebra da ordem cronológica de pagamentos.",
+      "3. Direito da contratada diante do atraso de pagamento superior a dois meses (exceção do contrato não cumprido e suas ressalvas) e medidas de recuperação imediata do prejuízo pela Administração.",
+      "4. Diretrizes da Lei nº 14.133/2021 sobre saneamento x nulidade/suspensão do contrato diante do estágio avançado (75%) e diferença entre o valor pago sem execução e o vício de qualidade."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Superfaturamento, liquidação irregular e garantia quinquenal pós-recebimento",
+        "peso": 2.5,
+        "criterio_pleno": "Identifica ambas as faces do superfaturamento (medição de quantidade maior que a executada = R$ 2 mi; e falha de execução que reduz qualidade/durabilidade/segurança = concreto inadequado). Aponta irregularidade na liquidação por atestar boletins da contratada sem conferência em campo (sujeitando o fiscal à apuração). Rejeita as teses da construtora: a responsabilidade pela regular execução é objetiva (independe de dolo ou culpa), não é excluída nem reduzida pela fiscalização estatal, e o recebimento definitivo não afasta a responsabilidade objetiva mínima de 5 anos pela solidez, segurança e funcionalidade da obra (18 meses < 5 anos).",
+        "criterio_parcial": "Identifica o superfaturamento e rejeita a exoneração da construtora, mas omite o prazo mínimo de 5 anos ou a irregularidade na liquidação pelo fiscal.",
+        "erros_fatais": "Aceitar que o recebimento definitivo ou a falha do fiscal afasta ou reduz a responsabilidade da empreiteira."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Recebimento provisório/definitivo, parcela incontroversa e ordem cronológica",
+        "peso": 2.5,
+        "criterio_pleno": "Distingue recebimento provisório (fiscal, termo detalhado técnico) do definitivo (servidor ou comissão designada, termo detalhado contratual). Demonstra que, havendo controvérsia parcial, a parcela incontroversa (R$ 2,2 mi) DEVE ser paga no prazo normal, retendo-se apenas a parcela questionada (R$ 800 mil). Aponta violação à ordem cronológica de pagamentos (separada por fonte de recursos e por categoria: bens, locações, serviços e obras): alterar a fila exige justificativa prévia da autoridade competente nas hipóteses legais (emergência, calamidade, pequeno fornecedor, falência/recuperação) e comunicação posterior ao controle interno e ao tribunal de contas, além de publicação mensal, gerando apuração de responsabilidade.",
+        "criterio_parcial": "Determina o pagamento dos R$ 2,2 milhões incontroversos e aponta ilegalidade na quebra da fila, mas omite a subdivisão da fila ou o rito de justificativa/comunicação.",
+        "erros_fatais": "Aprovar a retenção integral dos R$ 3 milhões ou admitir quebra da ordem cronológica sem justificativa prévia."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Atraso > 2 meses (direitos do contratado) e meios imediatos de ressarcimento",
+        "peso": 2.5,
+        "criterio_pleno": "Explica que o atraso superior a 2 meses (75 dias > 2 meses) contados da emissão da nota fiscal confere em regra ao contratado direito à extinção ou à suspensão/paralisação das obrigações (limite da exceção do contrato não cumprido), salvo calamidade, perturbação da ordem, guerra ou culpa concorrente do contratado (excluindo extinção unilateral se a culpa for da Administração; caso a extinção decorra de culpa exclusiva da Administração, cabem indenização, devolução de garantia, pagamentos pendentes e desmobilização). Indica que, para recuperar os prejuízos imputáveis à contratada, os meios imediatos são a execução da garantia contratual e a retenção de créditos (recorrendo ao Judiciário apenas pelo excedente).",
+        "criterio_parcial": "Identifica o prazo de 2 meses e os meios de retenção/garantia, mas omite as exceções (calamidade/culpa do contratado) ou os direitos em caso de culpa exclusiva da Administração.",
+        "erros_fatais": "Citar o prazo antigo de 90 dias (Lei 8.666) em vez de 2 meses (Lei 14.133) ou exigir ação judicial prévia para executar garantia/reter créditos."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Saneamento x nulidade (art. 147) e tratamento distinto entre dano e vício",
+        "peso": 2.5,
+        "criterio_pleno": "Rejeita a anulação imediata sem análise consequencialista: a Lei 14.133/2021 prioriza o saneamento, exigindo avaliar interesse público (impacto do atraso em hospital a 75%, deterioração, desmobilização/retomada e custo de nova licitação); se anular contrariar o interesse público, mantém-se o contrato resolvendo-se por perdas e danos e responsabilização (e eventual nulidade pode ter eficácia diferida por até 6 meses prorrogáveis uma vez). Separa o tratamento dos problemas: os R$ 2 milhões pagos sem execução são dano a ressarcir de imediato; o vício de qualidade estrutural exige reparo/substituição às expensas da contratada, convertendo-se em prejuízo financeiro apenas se ela não o corrigir.",
+        "criterio_parcial": "Contesta a anulação imediata citando o interesse público e o estágio de 75%, mas não diferencia o tratamento jurídico do dano de quantidade e do vício de qualidade.",
+        "erros_fatais": "Recomendar a anulação imediata automática do contrato sem avaliação de consequências."
+      }
+    ],
+    "resposta_modelo": "1. O caso reúne ambas as modalidades de superfaturamento: de quantidade (pagamento de R$ 2 milhões por revestimentos não executados) e de qualidade (concreto fora de especificação comprometendo segurança e durabilidade). O fiscal cometeu irregularidade na liquidação ao atestar medições confiando apenas nos boletins da contratada sem conferência em campo, sujeitando-se à apuração de responsabilidade. As alegações da construtora não procedem: ela responde objetivamente pela regular execução, a fiscalização estatal não exclui nem reduz sua responsabilidade e nem o recebimento provisório nem o definitivo afastam a responsabilidade objetiva mínima de 5 anos pela solidez, segurança e funcionalidade da obra (transcorreram apenas 18 meses).\n2. Em obras, o recebimento provisório cabe ao fiscal (termo técnico) e o definitivo a servidor ou comissão designada (termo contratual). Havendo controvérsia sobre parte de nova medição (R$ 800 mil), a parcela incontroversa (R$ 2,2 milhões) deve ser paga no prazo normal, sendo indevido o bloqueio integral. Também é ilegal furar a ordem cronológica (organizada por fonte de recursos e subdividida em bens, locações, serviços e obras), pois sua alteração exige justificativa prévia em hipóteses legais específicas (emergência, calamidade, pequeno fornecedor, falência/recuperação), comunicação posterior ao controle interno e ao TCU e divulgação mensal, ensejando apuração de responsabilidade.\n3. O atraso de pagamento superior a 2 meses (75 dias) contados da nota fiscal confere ao contratado direito à extinção ou à suspensão da execução, salvo calamidade, guerra, grave perturbação ou culpa concorrente do contratado (e, se a extinção ocorresse por culpa exclusiva da Administração, caberiam indenização, devolução de garantia, pagamentos pendentes e desmobilização). Para recuperar os prejuízos causados pela construtora, os meios imediatos são a execução da garantia contratual e a retenção de créditos (recorrendo-se ao Judiciário somente pelo excedente).\n4. Por fim, é inadequado anular o contrato automaticamente com 75% da obra concluída: a Lei nº 14.133/2021 prioriza o saneamento e condiciona suspensão ou nulidade ao interesse público, ponderando atraso assistencial, deterioração, desmobilização e custo de nova licitação (podendo manter o contrato com indenização por perdas e danos, ou diferir eventual nulidade por até 6 meses prorrogáveis uma vez). Deve-se exigir o ressarcimento imediato dos R$ 2 milhões pagos sem execução e compelir a contratada a reparar os vícios estruturais às suas expensas (que só se convertem em prejuízo pecuniário se não corrigidos), apurando-se individualmente a conduta dos agentes envolvidos.",
+    "fundamentacao": [
+      "CF/1988, art. 5º, LV",
+      "Lei nº 14.133/2021, arts. 6º, LVII, 117, 119, 120, 137 a 149"
+    ]
+  },
+  {
+    "id": "disc-t07",
+    "codigo": "T07",
+    "titulo": "Lei 12.846: responsabilização da pessoa jurídica, PAR e leniência",
+    "prova": "P3 — Situação-Problema / Peça Técnica",
+    "tipo_peca": "Peça Técnica / Nota Jurídico-Auditorial",
+    "linhas_sugeridas": "Até 45 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Em relatório de auditoria interna, auditores apontaram indícios de que a empresa Alfa Ltda., utilizando um intermediário para ocultar os beneficiários reais, pagou vantagem indevida a agente público para obter prorrogação contratual fraudulenta sem amparo legal. Com base nos registros de pagamento do órgão e em conversas privadas obtidas por um servidor mediante acesso não autorizado à conta pessoal de e-mail de um ex-diretor da empresa, além de extratos bancários provenientes de inquérito policial sob sigilo judicial (ainda sem autorização de compartilhamento pelo juízo criminal), a autoridade máxima instaurou Processo Administrativo de Responsabilização (PAR) e subdelegou a condução e o julgamento a um coordenador. Na defesa, a empresa Alfa sustentou que: (i) o ex-diretor agiu sozinho e já foi demitido, afastando a culpa da empresa; (ii) apresentou na véspera da defesa um código de ética recém-copiado da internet para obter redução máxima da multa; e (iii) posteriormente, antes da conclusão do relatório final do PAR, apresentou proposta sigilosa de acordo de leniência à CGU, pleiteando quitação total que a dispensasse inclusive de ressarcir o prejuízo ao erário.",
+    "comando": "Redija parecer técnico fundamentado na Lei nº 12.846/2013 e na Constituição Federal abordando necessariamente:",
+    "topicos_comando": [
+      "1. Natureza da responsabilidade da empresa Alfa, enquadramento dos atos lesivos e análise da tese defensiva sobre o ex-diretor desligado.",
+      "2. Papel da auditoria interna x PAR, regularidade da subdelegação, composição/prazos do PAR e admissibilidade de cada uma das três provas juntadas aos autos.",
+      "3. Sanções administrativas cabíveis, parâmetros de cálculo/dosimetria da multa (piso, teto e valoração do código de ética apresentado pela empresa) e prescrição.",
+      "4. Requisitos, benefícios, limites e competência do acordo de leniência no Executivo federal, inclusive quanto ao pleito de dispensa da reparação do dano e à comunicação ao Ministério Público."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Responsabilidade objetiva, atos lesivos e rejeição da tese do ex-diretor",
+        "peso": 2.5,
+        "criterio_pleno": "Afirma que a pessoa jurídica responde de forma OBJETIVA (administrativa e civilmente), dispensando prova de dolo ou culpa, bastando que o ato tenha sido praticado em seu interesse ou benefício (exclusivo ou não). Enquadra os três atos lesivos: oferecer/dar vantagem indevida a agente público, usar interposta pessoa para ocultar interesses/beneficiários reais e obter proveito indevido mediante fraude em prorrogação contratual sem amparo legal (art. 5º). Rejeita a tese defensiva: a responsabilização da empresa independe da responsabilização ou permanência da pessoa natural (que responde separadamente segundo sua culpabilidade).",
+        "criterio_parcial": "Reconhece responsabilidade objetiva e rejeita a tese do ex-diretor, mas não enquadra todos os atos lesivos descritos.",
+        "erros_fatais": "Exigir comprovação de culpa da empresa ou acolher a demissão do ex-diretor como excludente."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Rito do PAR, vedação de subdelegação e licitude das três provas",
+        "peso": 2.5,
+        "criterio_pleno": "Separa auditoria interna (registra achados/indícios sem imputar ou sancionar) do PAR (imputação formal com defesa). Aponta ilegalidade da subdelegação (autoridade máxima pode delegar instauração/julgamento, mas é VEDADA a subdelegação — art. 8º, § 1º). Cita composição e prazos: comissão de 2 ou mais servidores estáveis, 180 dias prorrogáveis para conclusão, 30 dias para defesa e 10 dias para manifestação pós-relatório. Analisa as três provas: (a) registros de pagamento do órgão = prova lícita; (b) e-mails obtidos por acesso não autorizado = prova ILÍCITA, deve ser desentranhada (CF, art. 5º, LVI); (c) extratos de investigação criminal sob reserva de jurisdição = uso depende de autorização do juízo competente e prévio contraditório.",
+        "criterio_parcial": "Aponta vedação de subdelegação e ilicitude dos e-mails, mas omite os prazos do PAR ou a exigência de autorização judicial para os extratos bancários.",
+        "erros_fatais": "Validar a subdelegação ou aceitar os e-mails obtidos por invasão de conta pessoal."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Sanções administrativas, limites da multa, integridade efetiva e prescrição",
+        "peso": 2.5,
+        "criterio_pleno": "Enumera as duas sanções administrativas (multa e publicação extraordinária da decisão condenatória às expensas da empresa). Fixa a faixa da multa (0,1% a 20% do faturamento bruto do exercício anterior excluídos tributos, nunca inferior à vantagem auferida quando estimável; no regulamento federal: piso = maior entre vantagem e 0,1% da base; teto = menor entre 3x vantagem e 20% da base). Rejeita atenuação pelo código de ética copiado às pressas: a dosimetria exige aplicação EFETIVA (programa de papel/fachada não atenua). Cita prescrição de 5 anos da ciência da infração (ou do fim, se continuada), interrompida pela instauração do PAR.",
+        "criterio_parcial": "Cita as sanções e rejeita o código de fachada, mas omite limites exatos da multa ou o prazo/interrupção da prescrição.",
+        "erros_fatais": "Conceder atenuação por código copiado na véspera da defesa ou incluir sanções exclusivamente judiciais (como dissolução compulsória) como administrativas."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Acordo de leniência, obrigação inafastável de reparação e comunicação ao MP",
+        "peso": 2.5,
+        "criterio_pleno": "Confirma a competência da CGU (órgão central de controle interno no Executivo federal) e a tempestividade/sigilo da proposta (até conclusão do relatório do PAR; se rejeitada, não importa confissão). Lista requisitos (ser a primeira a manifestar-se, cessar envolvimento, admitir participação, cooperar plena e permanentemente, trazer provas que identifiquem demais envolvidos/documentos e reparar parcela incontroversa) e benefícios (isenção de publicação extraordinária e de proibição de incentivos, redução da multa em até 2/3 inclusive abaixo do mínimo e abrandamento de sanções licitatórias). INDEFERE o pedido de dispensa de ressarcimento: nem as sanções nem a leniência eximem a empresa de reparar integralmente o dano (com inscrição em dívida ativa se inadimplido). Lembra a comunicação obrigatória ao MP ao fim do PAR (independência das esferas).",
+        "criterio_parcial": "Indica competência da CGU e impossibilidade de dispensar a reparação integral, mas omite requisitos ou benefícios específicos da leniência ou a comunicação ao MP.",
+        "erros_fatais": "Admitir dispensa da reparação integral do dano no acordo de leniência."
+      }
+    ],
+    "resposta_modelo": "1. A empresa Alfa Ltda. responde de forma objetiva (esferas administrativa e civil) nos termos da Lei nº 12.846/2013, dispensando-se prova de dolo ou culpa desde que o ato lesivo ocorra em seu interesse ou benefício, exclusivo ou não. Os fatos configuram atos lesivos expressos: entrega de vantagem indevida a agente público, uso de interposta pessoa para ocultar interesses reais e obtenção fraudulenta de prorrogação contratual sem amparo legal. A tese defensiva de que o ex-diretor agiu sozinho e foi desligado não afasta a imputação, pois a responsabilização da pessoa jurídica independe da punição ou permanência da pessoa natural (que responde conforme sua culpabilidade).\n2. A auditoria interna apenas aponta indícios e achados sem imputar sanções; a responsabilização ocorre no PAR, instaurado pela autoridade máxima — cuja competência admite delegação, sendo expressamente VEDADA a subdelegação (viciando o ato do coordenador). O PAR corre perante comissão de dois ou mais servidores estáveis (180 dias prorrogáveis; 30 dias para defesa e 10 dias após o relatório final). Quanto às provas: os registros de pagamento do órgão são lícitos; os e-mails obtidos por acesso não autorizado constituem prova ilícita inadmissível (CF, art. 5º, LVI) e devem ser desentranhados; e os extratos bancários do inquérito penal dependem de autorização do juízo competente e prévio contraditório para uso no PAR.\n3. As sanções administrativas são multa (de 0,1% a 20% do faturamento bruto do exercício anterior sem tributos, nunca abaixo da vantagem auferida; no regulamento federal, piso no maior valor entre vantagem e 0,1% e teto no menor entre o triplo da vantagem e 20%) e publicação extraordinária da condenação. O código de ética copiado na véspera não atenua a pena, pois a dosimetria avalia aplicação efetiva — programa cosmético não gera redução. A prescrição é de 5 anos da ciência do fato (ou da cessação, se continuado), interrompida pela instauração do PAR.\n4. No Executivo federal, compete à CGU celebrar o acordo de leniência, cuja proposta é sigilosa e tempestiva até a conclusão do relatório do PAR (não implicando confissão se rejeitada). Exige ser a primeira a manifestar-se, cessar a infração, admitir participação, cooperar de modo pleno e permanente trazendo provas e identificar envolvidos, conferindo isenção da publicação extraordinária e da proibição de incentivos, redução da multa em até 2/3 e abrandamento de sanções contratuais. Contudo, deve ser indeferido o pedido de dispensa de ressarcimento: nem o PAR nem a leniência eximem a empresa de reparar integralmente o dano (com eventual inscrição em dívida ativa), devendo a comissão comunicar o encerramento ao Ministério Público para apuração criminal.",
+    "fundamentacao": [
+      "CF/1988, art. 5º, LV e LVI",
+      "Lei nº 12.846/2013, arts. 2º, 3º, 5º, 6º, 7º, 8º, 10, 15, 16 e 25",
+      "Decreto nº 11.129/2022"
+    ]
+  },
+  {
+    "id": "disc-t08",
+    "codigo": "T08",
+    "titulo": "Ouvidoria e proteção do denunciante; não retaliação",
+    "prova": "P2 — Questão Discursiva",
+    "tipo_peca": "Questão Discursiva",
+    "linhas_sugeridas": "Até 30 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Um servidor público federal procurou pessoalmente a chefia de seu setor (fora da ouvidoria) para denunciar indícios consistentes de desvio de materiais por um diretor do órgão. Em vez de acionar o canal apropriado, o chefe recusou-se a formalizar o relato por escrito, publicou o nome do denunciante em circular interna e, dois dias depois, removeu o servidor de sua função gratificada sem justificativa. Posteriormente, o servidor registrou denúncia formal pelo Fala.BR; a unidade de ouvidoria habilitou a denúncia e encaminhou o relato à corregedoria sem pseudonimizar os dados do denunciante e sem consultá-lo. Paralelamente, um cidadão enviou comunicação anônima sobre o mesmo esquema, e um técnico da ouvidoria propôs arquivá-la imediatamente por ausência de identificação.",
+    "comando": "À luz da Lei nº 13.460/2017, da Lei nº 13.608/2018, da LAI e do decreto federal das ouvidorias, redija texto dissertativo respondendo aos seguintes aspectos:",
+    "topicos_comando": [
+      "1. Finalidade da ouvidoria, espécies de manifestação, vedações no recebimento (inclusive quanto à conduta do chefe fora da ouvidoria) e prazos de resposta/complementação.",
+      "2. Divisão de atribuições entre receber/habilitar (ouvidoria), apurar (correição/autoridade) e decidir/punir (sindicância, PAD e comissão de ética).",
+      "3. Proteção à identidade do denunciante (prazo de 100 anos, pseudonimização obrigatória, regra para compartilhamento de identidade e tratamento correto da denúncia anônima).",
+      "4. Configuração e consequências legais da retaliação ao informante (inclusive competência da CGU, penalidade disciplinar, ressarcimento e eventual recompensa)."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Finalidade, espécies, vedação de recusa, Fala.BR e prazos",
+        "peso": 2.5,
+        "criterio_pleno": "Apresenta a ouvidoria como canal entre usuário e administração (recebe, analisa, encaminha, acompanha e propõe melhorias, além de emitir relatório anual de gestão) e cita as 5 espécies no Executivo federal (reclamação, denúncia, elogio, sugestão e solicitação de providências). Aponta dupla ilegalidade do chefe: em nenhuma hipótese se recusa manifestação (gratuita e reduzida a termo quando verbal), e o agente fora da ouvidoria deve encaminhar imediatamente a denúncia à ouvidoria, orientar o uso do canal (Fala.BR) e não dar publicidade ao conteúdo ou identidade. Cita prazos: resposta final em 30 dias (prorrogável 1 vez por igual período justificadamente) e complementação em 20 dias (suspende prazo, sem pedidos sucessivos).",
+        "criterio_parcial": "Menciona a vedação de recusa e os prazos básicos, mas omite o dever do agente fora da ouvidoria ou as 5 espécies/Fala.BR.",
+        "erros_fatais": "Admitir a recusa de recebimento verbal ou a divulgação interna do nome do denunciante."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Separação entre receber/habilitar, apurar e sancionar",
+        "peso": 2.0,
+        "criterio_pleno": "Distingue claramente as instâncias: a ouvidoria faz a análise prévia (habilitação: requisitos mínimos de autoria, materialidade e relevância), encaminha e acompanha, mas NÃO apura nem pune; a autoridade/correição apura (sindicância até advertência/suspensão de 30 dias ou PAD obrigatório para penas mais graves); a comissão de ética aplica exclusivamente censura; e a decisão sancionatória exige processo com contraditório e ampla defesa.",
+        "criterio_parcial": "Afirma que a ouvidoria não apura nem pune, mas omite o conceito de habilitação ou os limites de sindicância/PAD/comissão de ética.",
+        "erros_fatais": "Atribuir poder investigatório disciplinar ou sancionatório à ouvidoria."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Proteção da identidade, pseudonimização e tratamento do relato anônimo",
+        "peso": 3.0,
+        "criterio_pleno": "Aponta irregularidade grave da ouvidoria ao remeter a denúncia sem pseudonimização: os elementos de identificação têm acesso restrito por 100 anos (LAI) desde o recebimento, exigindo pseudonimização prévia antes do envio às unidades de apuração (que só podem requerer a identidade quando indispensável, mantendo o sigilo). Para envio identificado a outra ouvidoria exige-se consentimento do denunciante (prazo de 20 dias; na omissão/negativa, envia pseudonimizado), e revelação só ocorre com interesse público/concreto + comunicação prévia + concordância formal. Quanto à comunicação anônima, refuta o arquivamento automático: havendo indícios mínimos de relevância, autoria e materialidade, segue para apuração (embora não obrigue resposta conclusiva por não ser 'manifestação' identificada).",
+        "criterio_parcial": "Cita a obrigação de pseudonimizar e o aproveitamento do relato anônimo, mas omite o prazo de 100 anos ou a regra de que o anônimo dispensa resposta conclusiva.",
+        "erros_fatais": "Defender o arquivamento automático da comunicação anônima ou validar o envio sem pseudonimização."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Vedação de retaliação, sanções ao retaliador, CGU e recompensa",
+        "peso": 2.5,
+        "criterio_pleno": "Caracteriza a destituição injustificada da função gratificada como retaliação vedada pela Lei nº 13.608/2018 (além da imunidade do servidor que denuncia crime/improbidade — art. 126-A da Lei 8.112/1990). Detalha o regime protetivo (vigente a partir da habilitação da denúncia, salvo má-fé consciente): retaliação é falta disciplinar grave punível com demissão a bem do serviço público; assegura ao informante ressarcimento em dobro dos danos materiais (sem prejuízo de danos morais); prevê recompensa de até 5% do valor recuperado de produto de crime; e destaca a competência da CGU para receber/apurar denúncias de retaliação, julgar, proteger o denunciante e suspender atos retaliatórios.",
+        "criterio_parcial": "Identifica a retaliação e a atuação da CGU, mas omite o ressarcimento em dobro, a pena de demissão a bem do serviço público ou a recompensa de até 5%.",
+        "erros_fatais": "Considerar a retirada da função gratificada mero ato discricionário imune ao regime antiretaliação."
+      }
+    ],
+    "resposta_modelo": "1. A ouvidoria atua como canal institucional de diálogo e controle social, recebendo, analisando, encaminhando e acompanhando cinco espécies de manifestações no Executivo federal (reclamação, denúncia, elogio, sugestão e solicitação de providências), preferencialmente pelo Fala.BR, com resposta conclusiva em até 30 dias (prorrogável uma vez por igual período justificadamente) e pedido único de complementação em 20 dias. A recusa do chefe é ilegal: nunca se pode recusar manifestação (que é gratuita e reduzida a termo se verbal), e o agente alheio à ouvidoria que recebe denúncia deve remetê-la de imediato à ouvidoria, orientar o denunciante e manter sigilo absoluto.\n2. O sistema separa claramente as instâncias: a ouvidoria realiza apenas a análise prévia (habilitação quanto a autoria, materialidade e relevância) e acompanha o desfecho, sem apurar infrações nem aplicar punições. A apuração compete às unidades correcionais/autoridades competentes (via sindicância até suspensão de 30 dias ou PAD obrigatório para penas mais graves), enquanto a comissão de ética aplica exclusivamente censura — sempre com contraditório e ampla defesa antes de qualquer responsabilização.\n3. A ouvidoria violou o dever legal de proteção à identidade ao encaminhar o relato sem pseudonimização. Os dados de identificação do denunciante possuem restrição de acesso por 100 anos (LAI) desde o recebimento, exigindo pseudonimização antes do envio à unidade de apuração (que só pode requisitar a identidade quando indispensável, mantendo a restrição; a revelação exige interesse relevante, aviso prévio e concordância formal). Também errou o técnico quanto ao relato anônimo: havendo indícios mínimos de relevância, autoria e materialidade, a comunicação anônima deve ser encaminhada para apuração (embora não obrigue resposta conclusiva ao remetente).\n4. A remoção injustificada da função gratificada configura retaliação proibida. Uma vez habilitada a denúncia (e ausente má-fé consciente), o informante goza de proteção integral e isenção civil/penal pelo relato. A retaliação é falta grave sujeita à demissão a bem do serviço público, gera direito ao ressarcimento em dobro dos danos materiais (além de danos morais) e eventual recompensa de até 5% do valor recuperado de crime, cabendo à CGU apurar a retaliação, julgar os responsáveis, proteger o denunciante e suspender os atos retaliatórios. Sem sigilo efetivo e vedação de retaliação, instala-se o silêncio institucional e perde-se a efetividade do canal.",
+    "fundamentacao": [
+      "Lei nº 13.460/2017",
+      "Lei nº 13.608/2018",
+      "Lei nº 12.527/2011 (art. 31)",
+      "Lei nº 8.112/1990 (art. 126-A)",
+      "Decreto nº 9.492/2018 / Decreto nº 10.153/2019"
+    ]
+  },
+  {
+    "id": "disc-t09",
+    "codigo": "T09",
+    "titulo": "Inteligência artificial no controle",
+    "prova": "P2 — Questão Discursiva",
+    "tipo_peca": "Questão Discursiva",
+    "linhas_sugeridas": "Até 30 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Um órgão de controle adotou uma ferramenta pública de inteligência artificial generativa (sem integração a bases oficiais verificadas) para analisar automaticamente prestações de contas, redigir minutas finais de relatórios de auditoria e desclassificar diretamente beneficiários de um programa social por meio de um modelo de aprendizado de máquina baseado em dados históricos desbalanceados. Em um caso concreto, o modelo inventou um número de acórdão inexistente e citou dispositivo legal revogado; o auditor assinou o relatório sem checar as fontes. Além disso, o sistema bloqueou automaticamente o benefício de uma cidadã de um grupo sub-representado, e o órgão recusou-se a informar os critérios da decisão e negou pedido de revisão invocando segredo técnico do algoritmo. Não havia registro de logs nem documentação nos papéis de trabalho sobre o uso da IA.",
+    "comando": "Considerando as possibilidades, riscos, governança e disciplina legal (LGPD) do uso de inteligência artificial no controle público, redija texto dissertativo abordando:",
+    "topicos_comando": [
+      "1. Aplicações legítimas da IA na administração pública e na auditoria (triagem, anomalias, apoio a minutas) e técnica adequada para reduzir alucinações (combinação com bases fornecidas).",
+      "2. Diagnóstico dos erros ocorridos no caso: alucinação, desatualização normativa, viés algorítmico em grupos sub-representados e viés de interpretação (overtrust).",
+      "3. Diferença entre sistemas especialistas, aprendizado de máquina e modelos generativos, critérios de adequação do uso da IA e modelos de supervisão humana (human-in-the-loop x human-on-the-loop).",
+      "4. Requisitos de proteção de dados (LGPD), confidencialidade, rastreabilidade em papéis de trabalho (logs) e direito de revisão/explicação de decisões exclusivamente automatizadas (incluindo o papel da ANPD diante da alegação de segredo)."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Aplicações válidas da IA no controle e mitigação de alucinações",
+        "peso": 2.0,
+        "criterio_pleno": "Identifica usos legítimos na administração e no controle: classificação/triagem documental, extração de dados, ordenação de filas, detecção de anomalias/padrões suspeitos em licitações e pagamentos, análise de grandes massas contábeis e apoio na redação de minutas — sempre como ferramenta de apoio, cabendo o julgamento ao profissional. Aponta que combinar o modelo generativo com documentos/bases oficiais fornecidas pelo usuário (RAG) reduz alucinações e ancora respostas em fontes verificáveis.",
+        "criterio_parcial": "Lista usos legítimos da IA no controle, mas não aponta o caráter auxiliar/não decisório ou o uso de bases fornecidas para reduzir alucinações.",
+        "erros_fatais": "Rejeitar todo uso de IA no controle ou afirmar que a IA substitui o julgamento profissional do auditor."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Erros típicos: alucinação, desatualização, viés algorítmico e overtrust",
+        "peso": 2.5,
+        "criterio_pleno": "Diagnostica corretamente os quatro problemas do caso: (1) alucinação (invenção de acórdão inexistente decorrente da natureza estatística/probabilística do modelo generativo); (2) desatualização do conhecimento (limite da data de treinamento gerando citação de lei revogada); (3) viés algorítmico (dados históricos discriminatórios/amostras desiguais prejudicando a precisão sobre grupos pouco representados); e (4) viés de interpretação / confiança excessiva (overtrust) do auditor que acolheu a saída sem verificar metodologia e fontes.",
+        "criterio_parcial": "Identifica alucinação e viés, mas omite o limite temporal de treinamento ou o viés de interpretação/overtrust.",
+        "erros_fatais": "Atribuir a invenção do acórdão a erro intencional do algoritmo ou negar o risco de discriminação em dados históricos."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Tipos de IA, critério de uso e modelos de supervisão humana",
+        "peso": 2.5,
+        "criterio_pleno": "Diferencia sistemas especialistas (regras explícitas codificadas por humanos, menor escala), aprendizado de máquina (extrai padrões de dados; redes profundas trocam interpretabilidade por desempenho) e modelos generativos (criam conteúdo probabilístico e não determinístico). Indica que a IA é mais adequada para tarefas de alto volume e baixo impacto individual (triagem/seleção), e NÃO para bloqueio automático de alto impacto sem controle. Distingue human-in-the-loop (humano valida a decisão final — exigível em alto risco) de human-on-the-loop (acompanhamento contínuo de sistema autônomo), reforçando o dever humano de validar coerência, precisão e conformidade ética/legal.",
+        "criterio_parcial": "Cita a necessidade de supervisão humana, mas não diferencia human-in-the-loop de human-on-the-loop ou não distingue os paradigmas de IA.",
+        "erros_fatais": "Considerar adequada a decisão exclusivamente automatizada de alto impacto sem revisão humana."
+      },
+      {
+        "id": "Q4",
+        "titulo": "LGPD, rastreabilidade (logs/papéis de trabalho) e revisão de decisões automatizadas",
+        "peso": 3.0,
+        "criterio_pleno": "Aponta violações à LGPD e às normas de auditoria: usar ferramenta pública sem salvaguardas fere confidencialidade, segurança, necessidade e não discriminação. Exige rastreabilidade mediante logs (quem usou, revisou e aprovou) e registro nos papéis de trabalho (ferramenta, configurações, dados e limitações) para reprodutibilidade. Assegura à cidadã o direito de pedir revisão de decisões exclusivamente automatizadas que afetem seus interesses (art. 20 da LGPD) e de obter informações claras sobre critérios/procedimentos; caso negadas sob alegação de segredo comercial/industrial, a ANPD pode realizar auditoria para verificar aspectos discriminatórios. Ressalva que a lei atual não exige expressamente revisão humana, mas a IA responsável (transparência, explicabilidade e responsabilização) impõe compreensibilidade e contestação.",
+        "criterio_parcial": "Cita o direito de revisão (LGPD) e a exigência de logs, mas omite o papel auditor da ANPD diante da alegação de segredo ou a descrição nos papéis de trabalho.",
+        "erros_fatais": "Acolher a negativa total de explicação sob segredo do algoritmo sem menção à auditoria da ANPD."
+      }
+    ],
+    "resposta_modelo": "1. A inteligência artificial é ferramenta legítima e valiosa no setor público e no controle: serve para classificar e triar documentos, extrair dados, ordenar filas, detectar anomalias em licitações e pagamentos, examinar grandes massas contábeis e apoiar minutas de relatórios. Contudo, atua sempre como apoio à análise — o julgamento permanece humano. Para mitigar alucinações, os modelos generativos devem operar integrados a documentos e bases oficiais verificadas fornecidas pelo órgão (ancoragem em fontes).\n2. O caso evidencia quatro falhas clássicas: (a) alucinação — criação de acórdão inexistente pela previsão probabilística de sequências sem verificação de veracidade; (b) desatualização decorrente do limite temporal do treinamento, levando à citação de norma revogada; (c) viés algorítmico nascido de dados históricos desbalanceados, que reduzem a precisão sobre grupos sub-representados; e (d) viés de interpretação (overtrust) do auditor, que acolheu a minuta sem conferir fontes nem metodologia.\n3. Enquanto sistemas especialistas seguem regras explícitas (baixa escala), o aprendizado de máquina extrai padrões de dados (com menor interpretabilidade em redes profundas) e os modelos generativos produzem saídas probabilísticas não determinísticas. A IA é recomendável para tarefas de alto volume e baixo impacto individual (como triagem), e não para cortes autônomos de direitos sociais. A supervisão humana divide-se em human-in-the-loop (validação humana da decisão final, indispensável em alto risco) e human-on-the-loop (monitoramento contínuo), cabendo ao servidor conferir precisão e conformidade ética, legal e técnica.\n4. Por fim, o uso de ferramenta pública violou a confidencialidade e os princípios da LGPD (necessidade, segurança, transparência e não discriminação), e a ausência de logs e de registro nos papéis de trabalho (ferramenta, configurações, dados e limitações) destruiu a rastreabilidade e reprodutibilidade da auditoria. À cidadã assiste direito constitucional à proteção de dados e direito legal de requerer revisão e critérios claros de decisão exclusivamente automatizada (LGPD, art. 20); diante da negativa baseada em segredo comercial ou industrial, compete à ANPD realizar auditoria para apurar discriminação — devendo a IA responsável assegurar transparência, explicabilidade e responsabilização.",
+    "fundamentacao": [
+      "CF/1988, art. 5º, LXXIX",
+      "Lei nº 13.709/2018 (LGPD), arts. 6º e 20",
+      "Diretrizes de IA Responsável e Auditoria Digital (CGU/TCU)"
+    ]
+  },
+  {
+    "id": "disc-t10",
+    "codigo": "T10",
+    "titulo": "LAI x LGPD: acesso à informação e dados pessoais",
+    "prova": "P2 — Questão Discursiva",
+    "tipo_peca": "Questão Discursiva",
+    "linhas_sugeridas": "Até 30 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Um cidadão solicitou via LAI a uma secretaria estadual a planilha completa de beneficiários de um programa habitacional, contendo nome, CPF, endereço residencial, diagnóstico médico de deficiência (critério de prioridade) e dados de servidores gestores (nome, remuneração bruta, valor de pensão alimentícia e empréstimo consignado). A secretaria negou integralmente o pedido quanto aos servidores alegando a LGPD, mas, em contrapartida, publicou em portal aberto um arquivo 'anonimizado' dos beneficiários contendo bairro, idade exata, gênero, doença e valor do subsídio — facilmente cruzável com o cadastro eleitoral para reidentificar os cidadãos — e compartilhou a base nominal completa com uma empresa privada de consultoria comercial sem previsão legal nem contrato/convênio, sustentando que os dados já eram públicos e dispensavam consentimento.",
+    "comando": "À luz da conciliação entre a Lei de Acesso à Informação (Lei nº 12.527/2011) e a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), elabore texto dissertativo examinando:",
+    "topicos_comando": [
+      "1. Harmonização entre publicidade (LAI) e proteção de dados (LGPD), bases legais que dispensam consentimento no poder público e deveres de transparência ativa e princípios (finalidade, adequação e necessidade).",
+      "2. Tratamento correto quanto aos dados dos servidores (remuneração x descontos pessoais) e quanto à restrição de 100 anos das informações pessoais e uso para estatística/pesquisa.",
+      "3. Enquadramento do diagnóstico médico (dado sensível), falha na suposta 'anonimização' frente ao risco de reidentificação e distinção entre dado anonimizado e dado pseudonimizado.",
+      "4. Ilegalidade do compartilhamento da base com a empresa privada (regra geral e exceções), salvaguardas obrigatórias (incidentes e RIPD) e responsabilidade civil em caso de exposição indevida."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Conciliação LAI x LGPD, bases legais públicas e princípios",
+        "peso": 2.5,
+        "criterio_pleno": "Demonstra que LAI (publicidade como regra) e LGPD (disciplina do tratamento de dados pessoais) coexistem harmonicamente, exigindo avaliar dado a dado a base legal, finalidade e limites de exposição (conciliando CF, art. 5º, X e XXXIII). Explica que o poder público atua geralmente sem consentimento (obrigação legal/regulatória e execução de políticas públicas amparadas em lei, regulamento, contrato ou convênio), devendo divulgar bases/práticas e indicar encarregado, mas a dispensa de consentimento NÃO afasta os princípios da finalidade, adequação e necessidade — nem o respeito ao propósito e boa-fé nos dados já públicos.",
+        "criterio_parcial": "Menciona a harmonização LAI x LGPD e a dispensa de consentimento no poder público, mas não articula finalidade, adequação, necessidade e proteção dos dados já públicos.",
+        "erros_fatais": "Afirmar que a LGPD revogou a transparência da LAI ou que dado tornado público perde proteção."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Dados de servidores (remuneração x descontos) e restrição de 100 anos",
+        "peso": 2.5,
+        "criterio_pleno": "Aponta que a secretaria errou ao negar integralmente os dados dos servidores: nome e remuneração bruta atendem ao interesse público e devem ser divulgados; contudo, descontos pessoais (pensão alimentícia e consignado) tocam a intimidade/vida privada e NÃO podem aparecer no portal (acesso restrito por até 100 anos, salvo lei ou consentimento expresso). Lembra que pesquisas/estatísticas de interesse público dispensam consentimento desde que proibida a identificação pessoal.",
+        "criterio_parcial": "Distingue remuneração de descontos pessoais, mas omite o prazo de 100 anos ou a regra de pesquisas sem identificação.",
+        "erros_fatais": "Manter o sigilo integral sobre nome e remuneração de servidores ou liberar descontos de pensão/consignado."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Dado sensível, anonimização falha (reidentificação) e pseudonimização",
+        "peso": 2.5,
+        "criterio_pleno": "Classifica o diagnóstico médico como dado pessoal SENSÍVEL (hipóteses restritas; dispensa de consentimento pelo poder público exige publicidade). Demonstra que o arquivo publicado NÃO está efetivamente anonimizado: se o cruzamento de atributos (bairro, idade, gênero, doença) permite reidentificar titulares mediante esforço razoável (custo, tempo e tecnologia), o dado volta à condição de dado pessoal. Distingue dado anonimizado (fora da LGPD quando irreversível por meios razoáveis) de dado pseudonimizado (segue como dado pessoal pois religável por informação adicional mantida à parte em ambiente seguro).",
+        "criterio_parcial": "Identifica dado sensível e risco de reidentificação, mas não distingue anonimização de pseudonimização.",
+        "erros_fatais": "Considerar o arquivo publicado legitimamente anonimizado ou dizer que dado pseudonimizado deixa de ser dado pessoal."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Vedação de transferência a privados, salvaguardas e responsabilidade",
+        "peso": 2.5,
+        "criterio_pleno": "Demonstra a ilegalidade do repasse à consultoria privada: como regra, é PROIBIDO ao poder público transferir dados pessoais a entidades privadas, salvo exceções legais taxativas (execução descentralizada de atividade pública, previsão legal, apoio em contrato/convênio e prevenção à fraude — nenhuma presente no caso). Aponta deveres de salvaguardas técnicas/administrativas desde a concepção (omitindo endereço e documento completo), registro de operações, comunicação de incidentes relevantes à ANPD e ao titular e possibilidade de a ANPD exigir Relatório de Impacto (RIPD). Conclui que, pela exposição indevida, responde o próprio órgão público, com ação de regresso contra o agente em caso de dolo ou culpa.",
+        "criterio_parcial": "Aponta ilegalidade da transferência à empresa privada e responsabilidade do órgão, mas omite as exceções legais ou o RIPD/comunicação de incidentes.",
+        "erros_fatais": "Validar a transferência para empresa privada sem enquadramento legal ou responsabilizar apenas o servidor diretamente sem o órgão."
+      }
+    ],
+    "resposta_modelo": "1. A LAI e a LGPD regulam o acervo informacional público de modo complementar: a primeira consagra a publicidade como regra (CF, art. 5º, XXXIII) e a segunda protege a intimidade e disciplina o tratamento de dados pessoais (CF, art. 5º, X). No poder público (inclusive cartórios e estatais executoras de políticas públicas), o tratamento costuma dispensar consentimento quando fundado em obrigação legal ou execução de políticas públicas, exigindo divulgação das hipóteses e indicação de encarregado. Essa dispensa, porém, não afasta os princípios da finalidade, adequação e necessidade — tampouco retira a proteção de dados já públicos, cujo uso deve respeitar o propósito original e a boa-fé.\n2. A secretaria errou ao negar em bloco os dados dos servidores: a divulgação de nome e remuneração atende ao interesse coletivo e deve ser assegurada; já descontos de caráter íntimo (pensão alimentícia e consignado) possuem acesso restrito por até 100 anos (LAI, art. 31) e não podem ser expostos. Da mesma forma, endereços residenciais e CPF completo devem ser preservados, admitindo-se divulgação sem consentimento para estatísticas de interesse público apenas quando proibida a identificação individual.\n3. O diagnóstico médico constitui dado pessoal sensível (exigindo publicidade da dispensa de consentimento pelo poder público). Ademais, a planilha divulgada não é efetivamente anonimizada: dado anonimizado exige impossibilidade de identificação por meios técnicos razoáveis; se o cruzamento de atributos (bairro, idade, doença) permite reidentificação mediante esforço razoável, o dado volta à condição de dado pessoal (diferentemente da pseudonimização, que sempre mantém a natureza de dado pessoal por depender apenas de chave segregada).\n4. Por fim, o repasse à consultoria comercial é ilegal: a transferência de dados pelo poder público a entidades privadas é, em regra, proibida, admitindo-se apenas em execução descentralizada, previsão legal, apoio em contrato/convênio ou prevenção à fraude. O órgão deve adotar salvaguardas desde a concepção, registrar operações, comunicar incidentes graves à ANPD e ao titular e submeter-se a eventual exigência de RIPD pela ANPD. Pela exposição não autorizada, responde civilmente o próprio órgão público, assegurado o direito de regresso contra o agente que agiu com dolo ou culpa.",
+    "fundamentacao": [
+      "CF/1988, art. 5º, X, XXXIII e LXXIX",
+      "Lei nº 12.527/2011 (LAI), arts. 3º e 31",
+      "Lei nº 13.709/2018 (LGPD), arts. 5º, 6º, 7º, 11, 12, 13, 23 a 27, 32 e 48"
+    ]
+  },
+  {
+    "id": "disc-t11",
+    "codigo": "T11",
+    "titulo": "Programa de integridade: existência, implementação e efetividade",
+    "prova": "P2 — Questão Discursiva",
+    "tipo_peca": "Questão Discursiva",
+    "linhas_sugeridas": "Até 30 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Uma construtora contratada pela União em licitação de grande vulto é alvo de investigação por pagamento de propina por meio de um despachante intermediário. Para evitar a rescisão e obter redução máxima na multa da Lei nº 12.846/2013, a empresa apresentou à CGU um dossiê contendo: (i) um código de conduta copiado integralmente de outra corporação, aprovado duas semanas após o início da investigação; (ii) a indicação de um gerente comercial subordinado ao diretor investigado para acumular a função de 'encarregado de integridade', sem orçamento próprio; e (iii) um endereço de e-mail institucional cadastrado como 'canal de denúncias', que nunca recebeu um único relato em dois anos e sem qualquer registro de treinamento, diligência prévia sobre o despachante ou aplicação de sanção disciplinar interna.",
+    "comando": "Na qualidade de avaliador da CGU, redija texto dissertativo analisando o dossiê apresentado pela construtora à luz da Lei nº 12.846/2013, do Decreto nº 11.129/2022 e da Lei nº 14.133/2021, abordando necessariamente:",
+    "topicos_comando": [
+      "1. Conceito, dupla finalidade do programa de integridade, papel do incentivo estatal via responsabilidade objetiva e hipóteses autônomas em que a Lei nº 14.133/2021 valoriza o programa.",
+      "2. Elementos estruturantes essenciais ausentes ou violados no caso (comprometimento da alta direção, independência/estrutura da instância responsável, gestão de riscos, registros contábeis e medidas disciplinares/remediação).",
+      "3. Análise específica da responsabilidade pelo intermediário (diligência baseada em risco sobre terceiros) e do diagnóstico do canal de denúncias sem relatos.",
+      "4. Distinção técnica entre existência documental, implementação e efetividade, enquadrando o caso como programa de fachada ('cosmético') e suas consequências na dosimetria."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Finalidades, incentivo estatal e hipóteses na Lei 14.133/2021",
+        "peso": 2.5,
+        "criterio_pleno": "Define programa de integridade e suas duas metas centrais (prevenir/detectar/sanar desvios e ilícitos contra a administração nacional ou estrangeira + fomentar cultura de integridade), sem confundir finalidades com etapas de montagem. Explica que a responsabilidade objetiva transfere o custo do ilícito à empresa e induz autorregulação (sem excluir responsabilidade das pessoas físicas). Aponta as 4 hipóteses autônomas da Lei 14.133/2021: contratação de grande vulto, critério de desempate, dosimetria de sanções e reabilitação de infrator.",
+        "criterio_parcial": "Define o programa e a responsabilidade objetiva, mas omite parte das hipóteses da Lei 14.133/2021 ou a dupla finalidade.",
+        "erros_fatais": "Confundir etapas operacionais (código/canal) com finalidades ou omitir a responsabilidade objetiva."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Elementos estruturantes violados no caso concreto",
+        "peso": 2.5,
+        "criterio_pleno": "Aponta a ausência da base do programa — comprometimento visível e inequívoco da alta direção (que garante orçamento, independência e isonomia nas sanções). Critica a subordinação do responsável de integridade ao diretor investigado e a falta de orçamento (violação de independência, estrutura e autoridade). Destaca a falta de código adaptado alcançando terceiros, treinamentos periódicos, gestão de riscos com reavaliações, registros contábeis/controles internos contra fraudes licitatórias, medidas disciplinares, remediação e monitoramento contínuo.",
+        "criterio_parcial": "Critica a falta de independência e de treinamentos, mas omite o papel basilar da alta direção ou os controles contábeis/gestão de riscos.",
+        "erros_fatais": "Considerar suficiente a nomeação de gerente subordinado à diretoria comercial sem autonomia."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Diligência sobre terceiros (intermediários) e canal de denúncias inativo",
+        "peso": 2.5,
+        "criterio_pleno": "Demonstra que a empresa responde objetivamente pelo intermediário que paga propina em seu nome, exigindo due diligence prévia baseada em risco e proporcional à exposição (não apenas no porte do fornecedor), verificando data de abertura, histórico, sócios e compatibilidade do objeto social para detectar empresas de fachada, conflito de interesses e simulações. Critica o canal de denúncias: precisa ser independente em relação aos denunciados, garantir sigilo, não retaliação e fluxo de apuração — um canal que existe sem nenhum relato em dois anos costuma sinalizar falta de confiança dos empregados.",
+        "criterio_parcial": "Menciona a necessidade de diligência sobre terceiros e independência do canal, mas não detalha os critérios da diligência ou o significado do canal sem relatos.",
+        "erros_fatais": "Afastar a responsabilidade da construtora por ter agido por intermédio de despachante terceiro."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Existência x implementação x efetividade e programa cosmético",
+        "peso": 2.5,
+        "criterio_pleno": "Distingue precisamente os três estágios: existência documental (aprovação formal de código/políticas/unidade — necessária, mas insuficiente), implementação (mecanismos em operação: treinamentos, canal ativo, controles executados) e efetividade (evidências reais de funcionamento: uso do canal, apurações, consequências disciplinares, reavaliação de riscos e remediação). Enquadra o dossiê como típico programa de fachada/cosmético (código copiado, criado às pressas pós-ilícito, sem participação das áreas, sem indicadores nem ação corretiva), concluindo que NÃO gera atenuação na multa da Lei 12.846/2013.",
+        "criterio_parcial": "Enquadra como programa de fachada e nega a atenuação, mas não conceitua distintamente existência, implementação e efetividade.",
+        "erros_fatais": "Conceder redução parcial da multa apenas pela aprovação formal do código de ética após a investigação."
+      }
+    ],
+    "resposta_modelo": "1. O programa de integridade reúne mecanismos internos de integridade, auditoria, incentivo a denúncias e aplicação efetiva de códigos de conduta, perseguindo duas finalidades: prevenir, detectar e sanar desvios e ilícitos contra a administração pública (nacional ou estrangeira) e fomentar a cultura de integridade. Ao impor responsabilidade objetiva à pessoa jurídica (sem excluir a responsabilidade individual), a Lei nº 12.846/2013 transfere o custo do ilícito à empresa e induz a autorregulação — lógica reforçada pela Lei nº 14.133/2021 em quatro hipóteses autônomas: contratações de grande vulto, desempate entre propostas, dosimetria de sanções e reabilitação.\n2. O dossiê viola os pilares estruturantes do programa. Falta comprometimento inequívoco da alta direção (base que garante orçamento, autonomia e aplicação isonômica de sanções) e independência da instância responsável — subordinada ao próprio diretor investigado e sem recursos. Faltam ainda código próprio extensivo a terceiros, treinamentos periódicos, gestão de riscos reavaliada, controles contábeis voltados à prevenção de fraudes em licitações, medidas disciplinares, remediação e monitoramento contínuo.\n3. Como a construtora responde objetivamente pela propina paga via intermediário, era indispensável realizar diligência prévia (due diligence) baseada em risco e proporcional à exposição (e não no porte isolado), apurando histórico, data de constituição, quadro societário e compatibilidade do objeto social para barrar empresas de fachada e simulações. Igualmente, o canal de denúncias carece de independência, sigilo, proteção contra retaliação e fluxo de apuração — a ausência absoluta de relatos em dois anos é sintoma clássico de falta de confiança interna.\n4. A avaliação pública distingue existência documental (documentos formais), implementação (mecanismos em operação) e efetividade (evidências concretas de funcionamento, apuração, sanção e remediação). Um código copiado e aprovado às pressas após a investigação, sem treinamentos, monitoramento ou correções, configura programa de fachada ('cosmético') e não autoriza qualquer atenuação na dosimetria da multa da Lei Anticorrupção.",
+    "fundamentacao": [
+      "Lei nº 12.846/2013, arts. 2º e 7º, VIII",
+      "Decreto nº 11.129/2022, arts. 56 e 57",
+      "Lei nº 14.133/2021, arts. 25, § 4º, 60, IV, 156 e 163"
+    ]
+  },
+  {
+    "id": "disc-t12",
+    "codigo": "T12",
+    "titulo": "Gestão de riscos e controles internos",
+    "prova": "P2 — Questão Discursiva",
+    "tipo_peca": "Questão Discursiva",
+    "linhas_sugeridas": "Até 30 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Em revisão operacional do processo de concessão de diárias e passagens de um órgão federal, constatou-se que um único servidor permanece na função há sete anos sem rodízio e recusando férias, concentrando simultaneamente a solicitação, a aprovação das diárias, o registro no sistema financeiro e a conferência posterior dos comprovantes de embarque. Em razão da ausência de conferência independente dos deslocamentos, ocorreram pagamentos indevidos de diárias por viagens não realizadas. Ao ser alertado, o diretor propôs duas medidas opostas: primeiro, implantar um controle prévio de três assinaturas de dirigentes até mesmo para compras miúdas de material de escritório, argumentando que 'controle bom elimina 100% do risco'; e, segundo, deixou de comunicar as irregularidades constatadas ao TCU por considerá-las assunto meramente interno.",
+    "comando": "Com base nas normas técnicas de gestão de riscos e controles internos e no art. 74 da Constituição Federal, redija texto dissertativo abordando:",
+    "topicos_comando": [
+      "1. Decomposição do risco de pagamento indevido de diárias segundo seus elementos (fonte de risco, vulnerabilidade, causa, evento e consequência — lógica do diagrama bow tie) e relação entre governança, gestão de riscos e controle interno.",
+      "2. Processo de avaliação e tratamento de riscos (opções de resposta), distinção entre risco inerente e risco residual e erro da premissa de 'eliminação de 100% do risco'.",
+      "3. Classificação dos controles internos quanto à função (preventivos, detectivos, corretivos, diretivos e compensatórios), violação da segregação de funções e sinais de alerta (red flags) presentes no caso.",
+      "4. Princípio da proporcionalidade dos controles (abordagem baseada em risco e custo-benefício sobre as compras miúdas) e dever constitucional do controle interno perante o TCU (art. 74 da CF)."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Elementos do risco (bow tie) e relação governança–riscos–controles",
+        "peso": 2.5,
+        "criterio_pleno": "Situa controle interno dentro da gestão de riscos e esta dentro da governança (risco = probabilidade × impacto sobre objetivos). Aplica corretamente os elementos ao caso das diárias na lógica bow tie: fonte de risco (interesse do beneficiário em receber além do devido) + vulnerabilidade (ausência de conferência independente do deslocamento) = causa (esquerda); evento de risco no centro (pagamento indevido de diárias); consequência à direita (prejuízo ao erário/dano à imagem); controles atuando sobre a causa (diminuir probabilidade) ou sobre a consequência (reduzir impacto).",
+        "criterio_parcial": "Define risco (probabilidade × impacto) e situa controle na governança, mas não aplica corretamente todos os elementos (causa, evento, consequência) ao caso das diárias.",
+        "erros_fatais": "Inverter a hierarquia (colocar governança dentro de controle interno) ou confundir causa com consequência."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Avaliação, tratamento, risco inerente x residual e limites do controle",
+        "peso": 2.5,
+        "criterio_pleno": "Enumera a avaliação de riscos (identificação, análise e avaliação) seguida do tratamento (evitar, reduzir, compartilhar ou aceitar). Distingue risco inerente (sem considerar controles/ações da gestão) de risco residual (o que remanesce após o tratamento). Refuta a tese de eliminar 100% do risco: controles reduzem riscos a níveis aceitáveis, mas não os eliminam totalmente (podendo falhar ou gerar riscos secundários), exigindo registro, ciência de quem decide e acompanhamento do risco residual.",
+        "criterio_parcial": "Distingue inerente e residual e refuta a eliminação total, mas omite as etapas da avaliação ou as quatro respostas ao risco.",
+        "erros_fatais": "Concordar que controles rigorosos eliminam 100% dos riscos."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Tipos de controle, segregação de funções e sinais de alerta (red flags)",
+        "peso": 2.5,
+        "criterio_pleno": "Classifica controles quanto à função: preventivos (barram o evento — segregação, alçadas, restrição de acesso; caráter predominante), detectivos (revelam o evento já ocorrido — conciliações, conferências, trilhas de auditoria; complementam preventivos), corretivos (corrigem efeitos), diretivos (induzem comportamento — manuais, treinamentos) e compensatórios (suprem falha de controle primário). Demonstra grave violação da segregação de funções (concentração de solicitar, aprovar, registrar e conferir no mesmo servidor). Identifica os sinais de alerta (red flags): concentração de decisões, permanência prolongada sem rodízio (7 anos) e recusa a férias — lembrando que indicam onde olhar, mas não provam fraude por si sós.",
+        "criterio_parcial": "Identifica a violação da segregação e os red flags, mas classifica de forma incompleta os tipos de controle.",
+        "erros_fatais": "Afirmar que os sinais de alerta comprovam automaticamente a fraude do servidor."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Proporcionalidade (custo-benefício) e art. 74 da Constituição",
+        "peso": 2.5,
+        "criterio_pleno": "Critica as três assinaturas de dirigentes em compras miúdas de escritório com base na proporcionalidade e abordagem baseada em risco: controles devem equilibrar custo/esforço e benefício sem travar a operação (é legítimo aceitar risco dentro da tolerância ou cujo controle custe mais que o benefício, concentrando rigor onde o risco é maior). Condena a omissão do diretor frente ao art. 74 da CF (incisos I e II e § 1º): os responsáveis pelo controle interno que tomam conhecimento de irregularidade ou ilegalidade devem dar ciência ao TCU, sob pena de responsabilidade solidária.",
+        "criterio_parcial": "Critica a desproporcionalidade sobre compras miúdas e cita o art. 74, § 1º, da CF, mas omite a legitimidade de aceitar riscos dentro da tolerância/custo-benefício.",
+        "erros_fatais": "Aprovar o rigor uniforme para compras miúdas ou validar a não comunicação ao TCU por ser assunto interno."
+      }
+    ],
+    "resposta_modelo": "1. O controle interno compõe a gestão de riscos, que integra a governança para lidar com a incerteza sobre os objetivos (risco = probabilidade × impacto). Na lógica do diagrama bow tie aplicada às diárias, a fonte de risco (interesse de receber além do devido) combinada à vulnerabilidade (falta de conferência independente) forma a causa (esquerda); o pagamento indevido é o evento central; e o prejuízo ao erário e dano à imagem constituem as consequências (direita), atuando os controles sobre causas (para baixar a probabilidade) ou consequências (para mitigar o impacto).\n2. O processo de avaliação de riscos (identificação, análise e avaliação) precede o tratamento, que admite quatro respostas: evitar, reduzir, compartilhar ou aceitar. O risco inerente é aquele anterior às ações da gestão, enquanto o risco residual é o que persiste após os controles. A premissa do diretor de eliminar 100% do risco é equivocada: controles apenas mantêm riscos em patamar aceitável, podem falhar ou criar riscos secundários, exigindo que o risco residual seja formalmente registrado, conhecido pelos decisores e monitorado.\n3. Quanto à função, os controles dividem-se em preventivos (barram o evento, como segregação e alçadas — caráter predominante), detectivos (revelam eventos ocorridos, como conciliações e trilhas, complementando os preventivos), corretivos (reparam efeitos), diretivos (manuais e treinamentos) e compensatórios (suprindo falha de controles primários). O caso exibe grave quebra da segregação de funções (um servidor concentra solicitação, aprovação, registro e conferência) e três sinais clássicos de alerta (red flags): concentração decisória, sete anos sem rodízio e resistência a férias — indícios que direcionam a auditoria sem comprovarem fraude por si sós.\n4. Por fim, exigir três assinaturas de dirigentes para material de escritório viola a proporcionalidade e a abordagem baseada em risco: deve-se ponderar custo-benefício (sendo legítimo aceitar riscos dentro da tolerância ou de mitigação antieconômica) e concentrar controles fortes nas áreas críticas sem travar a operação. Quanto à omissão de reporte, o art. 74, § 1º, da CF obriga os responsáveis pelo controle interno a dar ciência ao TCU de qualquer irregularidade ou ilegalidade, sob pena de responsabilidade solidária.",
+    "fundamentacao": [
+      "CF/1988, art. 74, I, II e § 1º",
+      "ABNT NBR ISO 31000",
+      "COSO ICIF / ERM",
+      "Referencial de Gestão de Riscos do TCU / IN Conjunta MP/CGU nº 1/2016"
+    ]
+  },
+  {
+    "id": "disc-t13",
+    "codigo": "T13",
+    "titulo": "Avaliação de política pública: efeito, indicadores e contrafactual",
+    "prova": "P3 — Situação-Problema / Peça Técnica",
+    "tipo_peca": "Nota Técnica de Avaliação de Política Pública",
+    "linhas_sugeridas": "Até 45 linhas",
+    "pontuacao_total": 10.0,
+    "caso_pratico": "Um governo estadual implantou um programa voluntário de qualificação profissional para jovens desempregados, com inscrições abertas que superaram em três vezes o número de vagas disponíveis. Um ano depois, a secretaria gestora divulgou relatório afirmando que o programa 'causou aumento de 25% na empregabilidade' com base em duas comparações simples: (a) taxa de emprego dos participantes antes e depois do curso; e (b) diferença de empregabilidade entre os jovens inscritos que concluíram o curso e jovens não inscritos da mesma cidade. A secretaria também divulgou análise de 'retorno econômico' considerando apenas o gasto orçamentário direto das apostilas e professores e atribuindo ao programa todos os empregos gerados na cidade no período (em um ano de forte recuperação econômica nacional), sem trazer valores futuros a valor presente. Contudo, o órgão dispõe de registros administrativos históricos dos últimos 4 anos tanto dos participantes quanto dos não participantes.",
+    "comando": "Atuando como avaliador de políticas públicas, redija nota técnica analisando criticamente o relatório da secretaria e propondo melhorias metodológicas, abordando necessariamente:",
+    "topicos_comando": [
+      "1. Dever constitucional de avaliação (CF, art. 37, § 16) e distinção entre avaliação de resultados, avaliação de impacto (causalidade) e avaliação econômica.",
+      "2. Conceito de contrafactual e falhas metodológicas das duas comparações da secretaria (efeito de acontecimentos concorrentes e viés de seleção).",
+      "3. Estratégia recomendada para avaliar a turma atual com os dados disponíveis (diferença em diferenças e hipótese de tendências paralelas, comparando com pareamento e regressão descontínua) e desenho ideal para a turma seguinte aproveitando o excesso de inscritos (método experimental), destacando validade interna e externa.",
+      "4. Correções necessárias na avaliação econômica (custo econômico x contábil, externalidades, valor presente/taxa de desconto e diferença entre análise custo-benefício e custo-efetividade)."
+    ],
+    "espelho": [
+      {
+        "id": "Q1",
+        "titulo": "Dever constitucional e distinção resultados x impacto x avaliação econômica",
+        "peso": 2.0,
+        "criterio_pleno": "Cita o dever constitucional de avaliar políticas públicas e divulgar objeto e resultados (CF, art. 37, § 16). Distingue as três avaliações ex post pelas perguntas que respondem: resultados (o que mudou nos indicadores frente ao planejado — exploratória, sem provar causalidade), impacto (qual parcela da mudança foi causada pela política — correlação não implica causalidade) e avaliação econômica (se o benefício justificou o gasto frente a usos alternativos).",
+        "criterio_parcial": "Distingue resultados de impacto, mas omite o art. 37, § 16, da CF ou a pergunta própria da avaliação econômica.",
+        "erros_fatais": "Aceitar a elevação de 25% nos indicadores como prova causal automática de impacto."
+      },
+      {
+        "id": "Q2",
+        "titulo": "Contrafactual, acontecimentos concorrentes e viés de seleção",
+        "peso": 2.5,
+        "criterio_pleno": "Define efeito causal como a diferença entre o resultado observado sob a política e o contrafactual (o que teria ocorrido sem ela — nunca observado, precisando ser estimado). Refuta as duas comparações da secretaria: (a) 'antes x depois' não isola acontecimentos concorrentes (como a forte recuperação econômica nacional que elevou empregos independentemente do curso); (b) 'tratados x não tratados' sofre grave viés de seleção, pois na inscrição voluntária os participantes já possuem características (como maior motivação — não observável) que influenciam tanto a inscrição quanto a empregabilidade.",
+        "criterio_parcial": "Define contrafactual e critica ao menos uma das comparações, mas omite o viés de seleção por inscrição voluntária ou o efeito de eventos concorrentes.",
+        "erros_fatais": "Validar a comparação simples antes-depois ou tratados versus não inscritos como estimativa causal."
+      },
+      {
+        "id": "Q3",
+        "titulo": "Diferença em diferenças, desenho experimental e validade interna/externa",
+        "peso": 3.0,
+        "criterio_pleno": "Propõe para a turma atual o método quase-experimental de diferença em diferenças (subtrai a variação antes-depois do grupo de controle da variação do grupo tratado), que elimina viés de fatores não observáveis constantes no tempo, usando os dados históricos de 4 anos para sustentar a hipótese de tendências paralelas (não verificável diretamente, mas apoiada pelo comportamento prévio semelhante). Contrasta brevemente com pareamento (controla apenas variáveis observáveis) e regressão descontínua (usa ponto de corte, válida apenas perto dele). Para a próxima turma, recomenda o método experimental (sorteio aleatório aproveitando que inscritos superam vagas em 3x — referência de rigor por equilibrar observáveis e não observáveis, ajustando eventual cumprimento parcial/desistências). Define validade interna (credibilidade da inferência causal) e validade externa (capacidade de generalizar para outros públicos/locais).",
+        "criterio_parcial": "Sugere diferença em diferenças e sorteio experimental, mas omite tendências paralelas, validade interna/externa ou a comparação com pareamento/regressão descontínua.",
+        "erros_fatais": "Afirmar que pareamento controla variáveis não observáveis ou que tendências paralelas podem ser provadas diretamente."
+      },
+      {
+        "id": "Q4",
+        "titulo": "Avaliação econômica: custo de oportunidade, valor presente e ACB x ACE",
+        "peso": 2.5,
+        "criterio_pleno": "Aponta três erros na conta da secretaria: (1) usou apenas custo contábil, ignorando o custo econômico (custo contábil + custo de oportunidade do que se deixou de fazer com os recursos); (2) inflou benefícios com externalidades/empregos que surgiriam sem o programa, quando os benefícios devem vir da avaliação de impacto; (3) deixou de trazer fluxos de datas distintas a valor presente (recomendando testar diferentes taxas de desconto para verificar sensibilidade). Diferencia análise custo-benefício (compara custos e benefícios ambos em moeda) de custo-efetividade (compara custos com metas/resultados não expressáveis em moeda, apontando a alternativa de menor custo para o mesmo objetivo).",
+        "criterio_parcial": "Aponta o erro do custo contábil x oportunidade ou a diferença ACB x ACE, mas omite valor presente/taxa de desconto ou inflação de benefícios.",
+        "erros_fatais": "Validar a inclusão de todos os empregos da cidade como benefício líquido ou ignorar o custo de oportunidade."
+      }
+    ],
+    "resposta_modelo": "1. A avaliação de políticas públicas, com divulgação do objeto avaliado e dos resultados alcançados, é dever constitucional da Administração (CF, art. 37, § 16). Na avaliação ex post, cada dimensão responde a uma pergunta distinta: a avaliação de resultados verifica se os indicadores mudaram conforme o planejado (sem provar causalidade); a avaliação de impacto isola a parcela causal atribuível à política (pois correlação não implica causalidade); e a avaliação econômica verifica se os benefícios justificaram os custos.\n2. O efeito causal é a distância entre o observado nos beneficiários e o contrafactual (o que teria ocorrido sem a política, que nunca é observado e precisa ser estimado). As duas comparações da secretaria são inválidas para inferir causalidade: comparar apenas antes e depois dos participantes confunde o curso com acontecimentos concorrentes (como a recuperação econômica nacional), enquanto comparar inscritos com não inscritos incorre em viés de seleção, pois a adesão voluntária atrai jovens com características prévias (inclusive não observáveis, como maior motivação) que já elevariam sua empregabilidade.\n3. Para a turma atual, dispondo-se de séries administrativas de 4 anos de participantes e não participantes, recomenda-se a estratégia quase-experimental de diferença em diferenças (subtraindo a variação temporal do controle da variação dos tratados), que neutraliza fatores não observáveis constantes no tempo — usando os 4 anos prévios como indício da hipótese não testável de tendências paralelas (diferentemente do pareamento, que só controla observáveis, e da regressão descontínua, restrita ao entorno de um ponto de corte). Para a próxima edição, como a demanda supera em três vezes as vagas, recomenda-se o método experimental (sorteio entre elegíveis), referência em validade interna por equilibrar características observáveis e não observáveis (ajustando-se eventual cumprimento parcial). Antes de expandir o programa a outros perfis ou regiões, deve-se avaliar também sua validade externa.\n4. Na avaliação econômica, impõe-se corrigir três falhas: adotar o custo econômico (custo contábil mais custo de oportunidade); estimar benefícios somente a partir do impacto líquido causal (sem inflar empregos que surgiriam sem o curso); e descontar fluxos futuros a valor presente, testando diferentes taxas de desconto. Por fim, a análise custo-benefício confronta custos e benefícios ambos em moeda, ao passo que a custo-efetividade compara custos a resultados não monetizáveis para selecionar a alternativa mais econômica para o mesmo objetivo.",
+    "fundamentacao": [
+      "CF/1988, art. 37, § 16 (EC nº 109/2021)",
+      "Guia Prático de Análise Ex Post (Casa Civil / IPEA)",
+      "Referencial de Avaliação de Políticas Públicas (TCU)"
+    ]
+  }
+]
