@@ -4352,11 +4352,115 @@ A política cambial, além de poder ser utilizada para estimular a produção de
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  $("disc-btn-ia").addEventListener("click", async () => {
-    const resposta = $("disc-textarea").value.trim();
+  const DISC_RUBRIC_VERSION = "v2";
+
+  function discEscHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function discCacheKey(temaId, resposta) {
+    const norm = String(resposta || "").trim().replace(/\s+/g, " ");
+    const raw = `${temaId}::${DISC_RUBRIC_VERSION}::${norm}`;
+    let h = 2166136261;
+    for (let i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `cgu_disc_eval_${temaId}_${(h >>> 0).toString(36)}`;
+  }
+
+  function renderCorrecaoIA(data, respostaOriginal, fromCache = false) {
+    const nota = Number(data.nota_total || 0).toFixed(2);
+    const notaMax = Number(data.nota_maxima || 10).toFixed(0);
+    localStorage.setItem(scoreKey(atual.id), nota);
+    renderChips();
+
+    const badgeClass = (st = "") =>
+      st.toLowerCase().includes("não") ? "disc-badge-erro" :
+      st.toLowerCase().includes("parcial") ? "disc-badge-parcial" : "disc-badge-ok";
+
+    const subIcon = (st = "") => {
+      const s = String(st).toLowerCase();
+      if (s === "atendeu" || s === "sim") return `<span style="color:#4ade80; font-weight:700;">✓</span>`;
+      if (s === "parcial") return `<span style="color:#facc15; font-weight:700;">◐</span>`;
+      return `<span style="color:#f87171; font-weight:700;">✕</span>`;
+    };
+
+    const box = $("disc-result");
+    box.innerHTML = `
+      <div class="disc-score-box">
+        <div>
+          <div style="font-size:0.78rem; color:#93c5fd;">CORREÇÃO IA • ${discEscHtml(data.conceito || "")}${fromCache ? " • EM CACHE" : ""}</div>
+          <div style="font-size:0.93rem; margin-top:4px;">${discEscHtml(data.resumo_geral || "")}</div>
+        </div>
+        <div class="disc-score-num">${nota}<span style="font-size:0.9rem; color:#9ca3af;">/${notaMax}</span></div>
+      </div>
+      ${(data.quesitos || []).map(q => {
+        const subs = Array.isArray(q.subitens) ? q.subitens : [];
+        const erros = Array.isArray(q.erros_conceituais) ? q.erros_conceituais : [];
+        return `
+        <div class="disc-q-card">
+          <div class="disc-q-top">
+            <span>${discEscHtml(q.id)}</span>
+            <span class="${badgeClass(q.status)}">${discEscHtml(q.status)} (${Number(q.nota).toFixed(2)} / ${Number(q.peso).toFixed(1)})</span>
+          </div>
+          <div>${discEscHtml(q.justificativa || "")}</div>
+          ${subs.length ? `
+            <div style="margin-top:8px; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; gap:5px; font-size:0.83rem;">
+              ${subs.map(s => `
+                <div>
+                  ${subIcon(s.status)} <strong>${discEscHtml(s.criterio)}</strong>
+                  ${s.evidencia ? `<span style="color:#9ca3af;"> — “${discEscHtml(s.evidencia)}”</span>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          ${erros.length ? `
+            <div style="margin-top:7px; padding:7px 10px; border-radius:10px; background:rgba(248,113,113,0.10); border-left:3px solid #f87171; font-size:0.83rem; color:#fecaca;">
+              <strong>Erros conceituais/técnicos${Number(q.desconto_erros) > 0 ? ` (-${Number(q.desconto_erros).toFixed(2)} pt)` : ""}:</strong>
+              ${erros.map(e => `<div style="margin-top:3px;">• ${discEscHtml(typeof e === "string" ? e : `${e.descricao || e.erro || ""} [${e.gravidade || "leve"}]`)}</div>`).join("")}
+            </div>
+          ` : ""}
+          ${q.o_que_faltou && q.o_que_faltou !== "Nada a acrescentar"
+            ? `<div style="margin-top:6px; color:#fde68a;"><strong>Ponto de atenção:</strong> ${discEscHtml(q.o_que_faltou)}</div>`
+            : ""}
+        </div>`;
+      }).join("")}
+      <div style="font-size:0.88rem; color:#93c5fd; margin-top:10px;"><strong>Próximo passo:</strong> ${discEscHtml(data.dica_melhoria || "")}</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:0.74rem; color:#6b7280;">
+        <span>${data.modelo_usado ? `Corrigido com ${discEscHtml(data.modelo_usado)}` : ""}${fromCache ? " · mesma resposta (cache local)" : ""}</span>
+        <button id="disc-btn-reeval" type="button" style="background:none; border:1px solid rgba(148,163,184,0.35); color:#93c5fd; border-radius:8px; padding:3px 9px; font-size:0.74rem; cursor:pointer;">↻ Reavaliar na IA</button>
+      </div>
+    `;
+    box.classList.remove("disc-hidden");
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const btnRe = $("disc-btn-reeval");
+    if (btnRe) {
+      btnRe.addEventListener("click", () => avaliarComIA(true, respostaOriginal));
+    }
+  }
+
+  async function avaliarComIA(forceRefresh = false, textoForcado = null) {
+    const resposta = (textoForcado ?? $("disc-textarea").value).trim();
     if (resposta.length < 30) {
       alert("Escreva pelo menos um parágrafo curto (30+ caracteres) antes de corrigir.");
       return;
+    }
+
+    const cKey = discCacheKey(atual.id, resposta);
+    if (!forceRefresh) {
+      try {
+        const cached = localStorage.getItem(cKey);
+        if (cached) {
+          renderCorrecaoIA(JSON.parse(cached), resposta, true);
+          return;
+        }
+      } catch {}
     }
 
     const btn = $("disc-btn-ia");
@@ -4372,47 +4476,17 @@ A política cambial, além de poder ser utilizada para estimular a produção de
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Falha na correção.");
 
-      const nota = Number(data.nota_total || 0).toFixed(2);
-      localStorage.setItem(scoreKey(atual.id), nota);
-      renderChips();
-
-      const badgeClass = (st = "") =>
-        st.toLowerCase().includes("não") ? "disc-badge-erro" :
-        st.toLowerCase().includes("parcial") ? "disc-badge-parcial" : "disc-badge-ok";
-
-      const box = $("disc-result");
-      box.innerHTML = `
-        <div class="disc-score-box">
-          <div>
-            <div style="font-size:0.78rem; color:#93c5fd;">CORREÇÃO IA • ${data.conceito || ""}</div>
-            <div style="font-size:0.93rem; margin-top:4px;">${data.resumo_geral || ""}</div>
-          </div>
-          <div class="disc-score-num">${nota}<span style="font-size:0.9rem; color:#9ca3af;">/10</span></div>
-        </div>
-        ${(data.quesitos || []).map(q => `
-          <div class="disc-q-card">
-            <div class="disc-q-top">
-              <span>${q.id}</span>
-              <span class="${badgeClass(q.status)}">${q.status} (${Number(q.nota).toFixed(2)} / ${Number(q.peso).toFixed(1)})</span>
-            </div>
-            <div>${q.justificativa}</div>
-            ${q.o_que_faltou && q.o_que_faltou !== "Nada a acrescentar"
-              ? `<div style="margin-top:6px; color:#fde68a;"><strong>Ponto de atenção:</strong> ${q.o_que_faltou}</div>`
-              : ""}
-          </div>
-        `).join("")}
-        <div style="font-size:0.88rem; color:#93c5fd; margin-top:10px;"><strong>Próximo passo:</strong> ${data.dica_melhoria || ""}</div>
-        ${data.modelo_usado ? `<div style="font-size:0.72rem; color:#6b7280; margin-top:8px;">Corrigido com ${data.modelo_usado}</div>` : ""}
-      `;
-      box.classList.remove("disc-hidden");
-      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { localStorage.setItem(cKey, JSON.stringify(data)); } catch {}
+      renderCorrecaoIA(data, resposta, false);
     } catch (err) {
       alert("Erro ao corrigir com IA: " + err.message);
     } finally {
       btn.disabled = false;
       btn.textContent = "Corrigir com IA (Cebraspe)";
     }
-  });
+  }
+
+  $("disc-btn-ia").addEventListener("click", () => avaliarComIA(false));
 
   initDiscursivas();
 })();
