@@ -371,10 +371,11 @@
       user-select: none;
     }
     @media (hover: hover) {
-      .btn:hover:not(:disabled) { background: var(--glass-bg-hover); }
+      .btn:not(.btn-primary):not(.btn-green):not(.btn-tint):not(.btn-danger):hover:not(:disabled) { background: var(--glass-bg-hover); }
       .btn.btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
       .btn.btn-tint:hover:not(:disabled) { filter: brightness(0.96); }
       .btn.btn-green:hover:not(:disabled) { filter: brightness(1.05); }
+      .btn.btn-danger:hover:not(:disabled) { filter: brightness(0.96); }
     }
     .btn:active:not(:disabled) { transform: scale(0.965); }
     .btn:disabled { opacity: 0.44; cursor: not-allowed; }
