@@ -16,13 +16,13 @@
     "id": "abdi",
     "sigla": "ABDI",
     "nome": "Agência Brasileira de Desenvolvimento Industrial",
-    "cargo": "API – Administrativo",
+    "cargo": "API - Administrativo",
     "banca": "FGV",
     "cor": "#5856D6",
     "icone": "🏭",
     "cebraspeDefault": false,
     "objetivasUrl": "./bancos/abdi/objetivas.json",
     "discursivasUrl": null,
-    "descricao": "Cadernos objetivos no padrão FGV · API – Administrativo"
+    "descricao": "Processo Seletivo Público ABDI (Edital nº 01/2026) — Prova Objetiva FGV (60 questões: 20 Gerais, 20 Institucionais, 20 Específicos)."
   }
 ]
