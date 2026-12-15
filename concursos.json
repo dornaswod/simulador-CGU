@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cgu",
+    "sigla": "CGU",
+    "nome": "Controladoria-Geral da União",
+    "cargo": "Auditor Federal de Finanças e Controle (AFFC)",
+    "banca": "Cebraspe",
+    "cor": "#007AFF",
+    "icone": "🛡️",
+    "cebraspeDefault": true,
+    "objetivasUrl": "./bancos/cgu/objetivas.json",
+    "discursivasUrl": "./bancos/cgu/discursivas.json",
+    "descricao": "Auditoria, AFO, LRF, Adm. Pública e Transparência"
+  },
+  {
+    "id": "abdi",
+    "sigla": "ABDI",
+    "nome": "Agência Brasileira de Desenvolvimento Industrial",
+    "cargo": "API – Administrativo",
+    "banca": "FGV",
+    "cor": "#5856D6",
+    "icone": "🏭",
+    "cebraspeDefault": false,
+    "objetivasUrl": "./bancos/abdi/objetivas.json",
+    "discursivasUrl": null,
+    "descricao": "Cadernos objetivos no padrão FGV · API – Administrativo"
+  }
+]
