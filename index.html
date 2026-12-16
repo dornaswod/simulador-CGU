@@ -957,6 +957,19 @@
     }
     @media (hover: hover) { .opt-strike:hover { color: var(--label-2); } }
     .opt-row.struck .opt-strike { color: var(--orange); }
+    .opt-orig-tag {
+      align-self: center;
+      margin-right: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--fill);
+      border: 0.5px solid var(--control-border);
+      color: var(--label-3);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .q-foot-tools {
       display: flex;
@@ -1965,6 +1978,7 @@
             <button type="button" class="pill-toggle" id="chipEverWrongOnly">🎯 Erradas alguma vez (<span id="everWrongScopeCount">0</span>)</button>
             <button type="button" class="pill-toggle" id="chipCebraspe">⚖️ Cebraspe (-1)</button>
             <button type="button" class="pill-toggle" id="chipShuffle">🔀 Embaralhar</button>
+            <button type="button" class="pill-toggle" id="chipShuffleOpts">🎲 Alternativas aleatórias</button>
             <button type="button" class="pill-toggle hidden" id="chipCountdown">⏳ Timer 2m/q</button>
           </div>
 
@@ -2719,7 +2733,7 @@
       let state = {
         selectedModule: "ALL", filterBanca: "ALL", filterSubtopico: "ALL",
         filterTipo: "ALL", filterStatus: "ALL", filterLimit: "ALL",
-        mode: "study", cebraspeRule: false, shuffle: false, countdown: false,
+        mode: "study", cebraspeRule: false, shuffle: false, shuffleOptions: true, countdown: false,
         theme: "light", fontScale: "normal", soundEnabled: true, focusMode: false,
         remoteUrl: "", autoLoadRemote: false
       };
@@ -2763,7 +2777,7 @@
 
       let session = {
         active: false, questions: [], index: 0,
-        answers: {}, confirmed: {}, flagged: {}, struck: {},
+        answers: {}, confirmed: {}, flagged: {}, struck: {}, optionOrder: {},
         combo: 0, maxCombo: 0, xpEarned: 0, xpAwardedIds: {},
         elapsedSec: 0, limitSec: 0, timerId: null, reviewFilter: "all"
       };
@@ -3070,6 +3084,8 @@
           confirmed: session.confirmed,
           flagged: session.flagged,
           struck: session.struck,
+          optionOrder: session.optionOrder || {},
+          shuffleOptions: state.shuffleOptions,
           combo: session.combo,
           maxCombo: session.maxCombo,
           xpEarned: session.xpEarned,
@@ -3124,6 +3140,7 @@
           confirmed: Object.assign({}, snap.confirmed || {}),
           flagged: Object.assign({}, snap.flagged || {}),
           struck: Object.assign({}, snap.struck || {}),
+          optionOrder: Object.assign({}, snap.optionOrder || {}),
           combo: snap.combo || 0, maxCombo: snap.maxCombo || 0,
           xpEarned: snap.xpEarned || 0,
           xpAwardedIds: Object.assign({}, snap.xpAwardedIds || {}),
@@ -3150,6 +3167,7 @@
         state.filterTipo = "ALL";
         state.cebraspeRule = typeof ep.cebraspeRule === "boolean" ? ep.cebraspeRule : !!exam.cebraspeDefault;
         state.shuffle = typeof ep.shuffle === "boolean" ? ep.shuffle : false;
+        state.shuffleOptions = typeof ep.shuffleOptions === "boolean" ? ep.shuffleOptions : true;
         state.countdown = typeof ep.countdown === "boolean" ? ep.countdown : false;
         state.remoteUrl = typeof ep.remoteUrl === "string" ? ep.remoteUrl : "";
         state.autoLoadRemote = typeof ep.autoLoadRemote === "boolean" ? ep.autoLoadRemote : false;
@@ -3162,7 +3180,7 @@
           prefsByExam[activeExam.id] = {
             selectedModule: state.selectedModule, mode: state.mode,
             filterLimit: state.filterLimit, filterStatus: state.filterStatus,
-            cebraspeRule: state.cebraspeRule, shuffle: state.shuffle,
+            cebraspeRule: state.cebraspeRule, shuffle: state.shuffle, shuffleOptions: state.shuffleOptions,
             countdown: state.countdown, remoteUrl: state.remoteUrl,
             autoLoadRemote: state.autoLoadRemote
           };
@@ -3458,6 +3476,7 @@
         $("chipCountdown").classList.toggle("hidden", state.mode !== "exam");
         $("chipCebraspe").classList.toggle("active", state.cebraspeRule);
         $("chipShuffle").classList.toggle("active", state.shuffle);
+        $("chipShuffleOpts").classList.toggle("active", state.shuffleOptions);
         $("chipCountdown").classList.toggle("active", state.countdown);
 
         const unseenScope = getUnseenScopeQuestions();
@@ -3527,6 +3546,55 @@
         return [...wrong, ...unseen, ...done].slice(0, Math.min(count, pool.length));
       }
 
+      const DISPLAY_LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+      function canShuffleOptions(q) {
+        if (!q || q.tipo === "ce") return false;
+        const vals = Object.values(q.opcoes || {});
+        if (vals.length < 2) return false;
+        const posRe = /\b(anteriores|acima|abaixo|precedentes|n\.?\s*d\.?\s*a\.?)\b/i;
+        const allNoneRe = /\b(todas\s+as\s+(alternativas|op[çc][õo]es|anteriores)|nenhuma\s+das\s+(alternativas|op[çc][õo]es|anteriores))\b/i;
+        const letterRefRe = /\b(letra|alternativa|op[çc][ãa]o)s?\s+[A-E]\b/i;
+        const comboRefRe = /^(?:[Aa]penas|[Ss]omente)?\s*[A-E]\s*(?:,|e|ou)\s*[A-E](?:\s*(?:,|e|ou)\s*[A-E])?\s*(?:est[aã]o\s+(?:corretas?|certas?|erradas?|incorretas?))?\.?$/;
+        return !vals.some((v) => {
+          const t = String(v || "").trim();
+          return posRe.test(t) || allNoneRe.test(t) || letterRefRe.test(t) || comboRefRe.test(t);
+        });
+      }
+
+      function buildOptionOrderMap(qs) {
+        const map = {};
+        if (!state.shuffleOptions) return map;
+        for (const q of qs) {
+          if (canShuffleOptions(q)) {
+            map[q.id] = shuffle(Object.keys(q.opcoes));
+          }
+        }
+        return map;
+      }
+
+      function getOrderedOptionEntries(q) {
+        const origKeys = Object.keys(q.opcoes || {});
+        if (q.tipo === "ce") {
+          return origKeys.map((k) => ({ displayKey: k, origKey: k, text: q.opcoes[k] }));
+        }
+        const custom = session.optionOrder?.[q.id];
+        const validCustom = Array.isArray(custom) && custom.length === origKeys.length && custom.every((k) => k in q.opcoes);
+        const keys = validCustom ? custom : origKeys;
+        return keys.map((origKey, idx) => ({
+          displayKey: DISPLAY_LETTERS[idx] || origKey,
+          origKey,
+          text: q.opcoes[origKey]
+        }));
+      }
+
+      function getDisplayLetter(q, origKey) {
+        if (!origKey) return null;
+        if (q.tipo === "ce") return origKey;
+        const found = getOrderedOptionEntries(q).find((e) => e.origKey === origKey);
+        return found ? found.displayKey : origKey;
+      }
+
       function startSession(customQs = null, forceShuffle = false) {
         let qs = customQs ? customQs.slice() : getFilteredQuestions();
         if (!qs.length) { showToast("Nenhuma questão disponível."); return; }
@@ -3542,6 +3610,7 @@
         session = {
           active: true, questions: qs, index: 0,
           answers: {}, confirmed: {}, flagged: {}, struck: {},
+          optionOrder: buildOptionOrderMap(qs),
           combo: 0, maxCombo: 0, xpEarned: 0, xpAwardedIds: {},
           elapsedSec: 0, limitSec: state.mode === "exam" && state.countdown ? qs.length * 120 : 0,
           timerId: null, reviewFilter: "all"
@@ -3749,8 +3818,13 @@
         const optBox = $("qOptions");
         optBox.className = "opts-group" + (q.tipo === "ce" ? " ce-layout" : "");
 
-        optBox.innerHTML = Object.keys(q.opcoes).map((k) => {
-          const txt = q.opcoes[k];
+        const optEntries = getOrderedOptionEntries(q);
+        const isShuffledOpts = q.tipo !== "ce" && optEntries.some((e) => e.displayKey !== e.origKey);
+
+        optBox.innerHTML = optEntries.map((entry) => {
+          const k = entry.origKey;
+          const dk = entry.displayKey;
+          const txt = entry.text;
           const isSel = sel === k, isStruck = !!struckMap[k];
           const cls = ["opt-row"];
           if (isConf) {
@@ -3762,12 +3836,13 @@
 
           const inner = q.tipo === "ce"
             ? (k === "C" ? "Certo" : "Errado")
-            : `<span class="opt-circle">${esc(k)}</span><span>${esc(txt)}</span>`;
+            : `<span class="opt-circle">${esc(dk)}</span><span>${esc(txt)}</span>`;
 
           return `
             <div class="${cls.join(" ")}">
               <button type="button" class="opt-btn" data-opt="${esc(k)}" ${isConf ? "disabled" : ""}>${inner}</button>
-              ${!isConf && q.tipo !== "ce" ? `<button type="button" class="opt-strike" data-strike="${esc(k)}" title="Descartar opção" aria-label="Descartar ${esc(k)}">${ICONS.strike}</button>` : ""}
+              ${!isConf && q.tipo !== "ce" ? `<button type="button" class="opt-strike" data-strike="${esc(k)}" title="Descartar opção" aria-label="Descartar ${esc(dk)}">${ICONS.strike}</button>` : ""}
+              ${isConf && isShuffledOpts ? `<span class="opt-orig-tag" title="Letra original no comentário">orig. ${esc(k)}</span>` : ""}
             </div>
           `;
         }).join("");
@@ -3800,7 +3875,10 @@
         if (isConf) {
           const ok = sel === q.gabarito;
           expBox.className = "explanation-card " + (ok ? "ok" : "err");
-          const gabStr = q.tipo === "ce" ? (q.gabarito === "C" ? "Certo" : "Errado") : `Letra ${q.gabarito}`;
+          const dispGab = getDisplayLetter(q, q.gabarito);
+          const gabStr = q.tipo === "ce"
+            ? (q.gabarito === "C" ? "Certo" : "Errado")
+            : (isShuffledOpts && dispGab !== q.gabarito ? `Letra ${dispGab} (no comentário: ${q.gabarito})` : `Letra ${dispGab}`);
           $("qExplanationHead").textContent = ok ? `✓ Correto · Gabarito: ${gabStr}` : `✕ Incorreto · Gabarito: ${gabStr}`;
           const xp = session.xpAwardedIds[q.id];
           $("qXpBadge").textContent = xp ? `+${xp} XP` : "";
@@ -3986,7 +4064,12 @@
           const st = !ans ? "blank" : ans === q.gabarito ? "ok" : "err";
           const stColor = st === "ok" ? "var(--green-ink)" : st === "err" ? "var(--red)" : "var(--label-3)";
           const stTxt = st === "ok" ? "✓ Correta" : st === "err" ? "✕ Incorreta" : "Em branco";
-          const fmtK = (k) => !k ? "—" : q.tipo === "ce" ? (k === "C" ? "Certo" : "Errado") : `Letra ${k}`;
+          const fmtK = (k) => {
+            if (!k) return "—";
+            if (q.tipo === "ce") return k === "C" ? "Certo" : "Errado";
+            const dk = getDisplayLetter(q, k);
+            return dk !== k ? `Letra ${dk} (orig. ${k})` : `Letra ${k}`;
+          };
           return `
             <div class="review-card">
               <div style="display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--label-3); margin-bottom:6px;">
@@ -4428,6 +4511,7 @@
         });
         $("chipCebraspe").addEventListener("click", async () => { state.cebraspeRule = !state.cebraspeRule; Sound.play("tap"); syncControlsUI(); await savePrefs(); });
         $("chipShuffle").addEventListener("click", async () => { state.shuffle = !state.shuffle; Sound.play("tap"); syncControlsUI(); await savePrefs(); });
+        $("chipShuffleOpts").addEventListener("click", async () => { state.shuffleOptions = !state.shuffleOptions; Sound.play("tap"); syncControlsUI(); await savePrefs(); });
         $("chipCountdown").addEventListener("click", async () => { state.countdown = !state.countdown; Sound.play("tap"); syncControlsUI(); await savePrefs(); });
 
         ["filterBanca", "mFilterBanca"].forEach((id) => $(id).addEventListener("change", (e) => syncFilter("filterBanca", e.target.value)));
@@ -4572,8 +4656,14 @@
             if (q.tipo === "ce") {
               if (k === "C" || k === "1") { session.answers[q.id] = "C"; Sound.play("tap"); renderQuestion(); }
               else if (k === "E" || k === "2") { session.answers[q.id] = "E"; Sound.play("tap"); renderQuestion(); }
-            } else if (q.opcoes[k]) {
-              session.answers[q.id] = k; Sound.play("tap"); renderQuestion();
+            } else {
+              const hitEntry = getOrderedOptionEntries(q).find((en) => en.displayKey === k);
+              if (hitEntry) {
+                session.answers[q.id] = hitEntry.origKey;
+                if (session.struck[q.id]?.[hitEntry.origKey]) delete session.struck[q.id][hitEntry.origKey];
+                Sound.play("tap");
+                renderQuestion();
+              }
             }
           }
         });
