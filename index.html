@@ -2679,11 +2679,12 @@
                         "blocos": [
                                 {
                                         "id": "B1",
-                                        "nome": "Bloco I · Básicos",
+                                        "nome": "Bloco I · Conhecimentos Gerais",
                                         "questoes": 20,
                                         "peso": 1,
                                         "minimoPct": 40,
                                         "match": [
+                                                "^conhecimentos\\s+gerais",
                                                 "bloco\\s*(1|i)\\b",
                                                 "b[aá]sic",
                                                 "portugu",
@@ -2692,66 +2693,36 @@
                                                 "matem[aá]t",
                                                 "l[oó]gic",
                                                 "inform[aá]tic",
-                                                "an[aá]lise\\s+de\\s+dados",
-                                                "ingl[eê]s",
-                                                "atualidades"
+                                                "ingl[eê]s"
                                         ]
                                 },
                                 {
                                         "id": "B2",
-                                        "nome": "Bloco II · Normativos ABDI",
+                                        "nome": "Bloco II · Conhecimentos Institucionais",
                                         "questoes": 20,
                                         "peso": 1,
                                         "minimoPct": 40,
                                         "match": [
+                                                "^conhecimentos\\s+institucion",
                                                 "bloco\\s*(2|ii)\\b",
-                                                "conhecimentos\\s+gerais",
-                                                "institucion",
-                                                "\\babdi\\b",
-                                                "\\brlc\\b",
-                                                "conv[eê]nio",
-                                                "ina\\s*0?7",
-                                                "c[oó]digo\\s+de\\s+[eé]tica",
-                                                "\\b[eé]tica\\b",
-                                                "planejamento\\s+estrat",
-                                                "estatuto",
-                                                "regimento",
-                                                "governan[çc]a",
-                                                "compliance",
-                                                "transpar[eê]ncia",
-                                                "\\blgpd\\b",
-                                                "\\blai\\b",
-                                                "inova[çc][aã]o",
-                                                "pol[ií]tica\\s+industrial"
+                                                "institucion"
                                         ]
                                 },
                                 {
                                         "id": "B3",
-                                        "nome": "Bloco III · Específicos Adm.",
+                                        "nome": "Bloco III · Conhecimentos Específicos",
                                         "questoes": 20,
                                         "peso": 1,
                                         "minimoPct": 40,
                                         "match": [
+                                                "^espec[ií]fic",
                                                 "bloco\\s*(3|iii)\\b",
-                                                "espec[ií]fic",
                                                 "administra",
-                                                "gest[aã]o",
-                                                "\\bafo\\b",
-                                                "or[çc]ament",
+                                                "contratos",
+                                                "estatais",
                                                 "finan[çc]as",
-                                                "contabil",
-                                                "licita",
-                                                "contrato",
-                                                "pessoas",
-                                                "processo",
-                                                "projeto",
-                                                "patrim[oô]nio",
-                                                "materiais",
-                                                "log[ií]stica",
-                                                "suprimento",
-                                                "direito",
-                                                "arquiv",
-                                                "compras"
+                                                "or[çc]ament",
+                                                "sustentabilidade"
                                         ]
                                 }
                         ]
@@ -3847,7 +3818,6 @@
               if (rx.test(sub)) sc += 1;
             } catch (_) {}
           }
-          if (b.id === "B2" && /\b(abdi|rlc|ina\s*0?7|convenio)/i.test(mod + " " + sub)) sc += 5;
           if (sc > bestScore) { bestScore = sc; bestId = b.id; }
         }
         return bestId;
