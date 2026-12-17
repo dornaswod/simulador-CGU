@@ -2254,7 +2254,7 @@
               <input type="file" id="profileFileInput" accept=".json,application/json" class="hidden">
               <button type="button" class="btn btn-sm" id="btnImportProfileFile">Carregar Arquivo</button>
             </div>
-            <textarea id="txtImportProfileCode" class="code-area" style="min-height:68px; margin-bottom:8px;" placeholder="Cole aqui um código CGU1:... de outro aparelho"></textarea>
+            <textarea id="txtImportProfileCode" class="code-area" style="min-height:68px; margin-bottom:8px;" placeholder="Cole aqui um código CGU1:... de outro aparelho" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
             <button type="button" class="btn btn-tint btn-sm" id="btnApplyProfileCode">Restaurar Código</button>
           </div>
 
@@ -2901,11 +2901,18 @@
       }
 
       function decodeProfilePayload(txt) {
-        const clean = String(txt || "").trim();
+        const clean = String(txt || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
         if (!clean) throw new Error("Informe um código ou arquivo.");
         let jStr = clean;
-        if (clean.startsWith("CGU1:")) {
-          const bin = atob(clean.slice(5).trim());
+        const prefixMatch = clean.match(/^cgu1\s*:/i);
+        if (prefixMatch) {
+          const b64 = clean.slice(prefixMatch[0].length).replace(/\s+/g, "");
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          jStr = new TextDecoder().decode(bytes);
+        } else if (!clean.startsWith("{") && /^eyJ[A-Za-z0-9+/=\s]+$/.test(clean)) {
+          const bin = atob(clean.replace(/\s+/g, ""));
           const bytes = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
           jStr = new TextDecoder().decode(bytes);
