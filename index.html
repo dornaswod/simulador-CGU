@@ -4438,7 +4438,8 @@ function syncControlsUI() {
         const flagged = !!session.flagged[q.id];
 
         const qBlk = session.questionBlocks?.[q.id]?.nome || "";
-        const metaParts = [qBlk, q.modulo, q.orgao, q.subtopico].filter(Boolean);
+        const modMeta = (qBlk && q.modulo && stripAccentsLower(qBlk).includes(stripAccentsLower(q.modulo))) ? "" : q.modulo;
+        const metaParts = [qBlk, modMeta, q.orgao, q.subtopico].filter(Boolean);
         $("qMetaText").innerHTML = `<strong>${esc(q.banca)}</strong> · ${esc(metaParts.join(" · "))}`;
 
         $("btnFlagQuestion").classList.toggle("flagged", flagged);
