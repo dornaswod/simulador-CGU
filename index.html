@@ -1788,6 +1788,122 @@
       .exam-card-title { font-size: 16.5px; }
     }
 
+    
+    /* ================= SIMULADO INTELIGENTE (EDITAL & ESCALAS) ================= */
+    .sim-scale-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .sim-scale-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-height: 44px;
+      padding: 5px 4px;
+      border-radius: 11px;
+      border: 1px solid var(--control-border);
+      background: var(--fill);
+      color: var(--label-2);
+      cursor: pointer;
+      transition: all 0.16s var(--ease-spring);
+    }
+    .sim-scale-btn strong { font-size: 13px; font-weight: 500; line-height: 1.15; }
+    .sim-scale-btn span { font-size: 10.5px; color: var(--label-3); line-height: 1.1; }
+    .sim-scale-btn.active {
+      background: linear-gradient(180deg, rgba(16, 134, 255, 0.94), rgba(0, 110, 242, 0.98));
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      color: #fff;
+    }
+    .sim-scale-btn.active span { color: rgba(255, 255, 255, 0.85); }
+
+    .sim-blueprint {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: var(--fill);
+      border: 1px solid var(--control-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sim-bp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--label-2);
+    }
+    .sim-bp-head strong { font-size: 12.5px; color: var(--label); }
+    .sim-bp-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .sim-bp-rows { display: flex; flex-direction: column; gap: 5px; }
+    .sim-bp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--label-2);
+    }
+    .sim-bp-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sim-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--green); }
+    .sim-dot.warn { background: var(--orange); }
+    .sim-dot.empty { background: var(--red); }
+    .sim-bp-qty { font-size: 12px; font-weight: 500; color: var(--label); white-space: nowrap; flex-shrink: 0; }
+    .sim-bp-qty small { font-weight: 300; color: var(--label-3); }
+    .sim-bp-note {
+      font-size: 11px;
+      color: var(--label-3);
+      line-height: 1.4;
+      padding-top: 6px;
+      border-top: 0.5px solid var(--sep);
+    }
+    .sim-bp-note.warn { color: var(--orange); }
+
+    .res-verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .res-verdict-pill.pass { background: var(--green-soft); color: var(--green-ink); border: 1px solid rgba(52, 199, 89, 0.32); }
+    .res-verdict-pill.fail { background: var(--red-soft); color: var(--red); border: 1px solid rgba(255, 59, 48, 0.30); }
+    .res-block-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--label-3);
+      margin-top: 3px;
+    }
+    .res-block-meta .ok { color: var(--green-ink); font-weight: 500; }
+    .res-block-meta .fail { color: var(--red); font-weight: 500; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1972,6 +2088,17 @@
             <button type="button" class="qty-chip active" data-qty="ALL">Todas</button>
           </div>
 
+          <!-- Escala proporcional do Simulado (Edital) -->
+          <div class="sim-scale-grid hidden" id="simuladoScaleBar">
+            <button type="button" class="sim-scale-btn active" data-sim-scale="100"><strong>100%</strong><span id="simScaleLbl100">Prova</span></button>
+            <button type="button" class="sim-scale-btn" data-sim-scale="50"><strong>50%</strong><span id="simScaleLbl50">Meia</span></button>
+            <button type="button" class="sim-scale-btn" data-sim-scale="25"><strong>25%</strong><span id="simScaleLbl25">Rápido</span></button>
+            <button type="button" class="sim-scale-btn" data-sim-scale="custom"><strong>Livre</strong><span>Filtros</span></button>
+          </div>
+
+          <!-- Raio-X ao vivo da composição do Simulado pelo Edital -->
+          <div class="sim-blueprint hidden" id="simuladoBlueprintCard"></div>
+
           <!-- Opções -->
           <div class="chip-wrap">
             <button type="button" class="pill-toggle" id="chipUnseenOnly">✨ Somente inéditas (<span id="unseenScopeCount">0</span>)</button>
@@ -1979,6 +2106,7 @@
             <button type="button" class="pill-toggle" id="chipCebraspe">⚖️ Cebraspe (-1)</button>
             <button type="button" class="pill-toggle" id="chipShuffle">🔀 Embaralhar</button>
             <button type="button" class="pill-toggle" id="chipShuffleOpts">🎲 Alternativas aleatórias</button>
+            <button type="button" class="pill-toggle hidden" id="chipSmartSim">🧠 Priorizar inéditas/erradas</button>
             <button type="button" class="pill-toggle hidden" id="chipCountdown">⏳ Timer 2m/q</button>
           </div>
 
@@ -2144,6 +2272,11 @@
     <section id="resUnlockedWrap" class="hidden" style="margin-bottom:16px;">
       <p class="group-title">Novas Conquistas</p>
       <div class="badges-grid" id="resNewBadgesGrid"></div>
+    </section>
+
+        <section id="resBlocksWrap" class="hidden" style="margin-bottom:16px;">
+      <p class="group-title">Desempenho por Bloco do Edital</p>
+      <div class="surface" style="padding:16px 18px;" id="resByBlock"></div>
     </section>
 
     <div class="res-split">
@@ -2422,32 +2555,209 @@
 
       const DEFAULT_EXAMS = [
         {
-          id: "cgu",
-          sigla: "CGU",
-          nome: "Controladoria-Geral da União",
-          cargo: "Auditor Federal de Finanças e Controle (AFFC)",
-          banca: "Cebraspe",
-          cor: "#007AFF",
-          icone: "🛡️",
-          cebraspeDefault: true,
-          objetivasUrl: "./bancos/cgu/objetivas.json",
-          discursivasUrl: "./bancos/cgu/discursivas.json",
-          descricao: "Auditoria, AFO, LRF, Adm. Pública e Transparência"
+                "id": "cgu",
+                "sigla": "CGU",
+                "nome": "Controladoria-Geral da União",
+                "cargo": "Auditor Federal de Finanças e Controle (AFFC)",
+                "banca": "Cebraspe",
+                "cor": "#007AFF",
+                "icone": "🛡️",
+                "cebraspeDefault": true,
+                "objetivasUrl": "./bancos/cgu/objetivas.json",
+                "discursivasUrl": "./bancos/cgu/discursivas.json",
+                "descricao": "Auditoria, AFO, LRF, Adm. Pública e Transparência",
+                "permiteCebraspeRule": true,
+                "simulado": {
+                        "totalQuestoes": 120,
+                        "duracaoMinutos": 240,
+                        "escalas": [
+                                100,
+                                50,
+                                25
+                        ],
+                        "notaMinimaGlobalPct": 50,
+                        "blocos": [
+                                {
+                                        "id": "P1",
+                                        "nome": "P1 · Básicos",
+                                        "questoes": 30,
+                                        "peso": 1,
+                                        "minimoPct": 30,
+                                        "match": [
+                                                "^p1\\b",
+                                                "bloco\\s*(1|i)\\b",
+                                                "b[aá]sic",
+                                                "portugu",
+                                                "ingl[eê]s",
+                                                "administra[çc][aã]o\\s+p[uú]blica",
+                                                "pol[ií]ticas\\s+p[uú]blicas",
+                                                "direito\\s+(constitucional|administrativo)",
+                                                "governan[çc]a",
+                                                "accountability",
+                                                "reformas",
+                                                "modelos\\s+de\\s+administra"
+                                        ]
+                                },
+                                {
+                                        "id": "P2",
+                                        "nome": "P2 · Específicos",
+                                        "questoes": 50,
+                                        "peso": 1,
+                                        "minimoPct": 40,
+                                        "match": [
+                                                "^p2\\b",
+                                                "bloco\\s*(2|ii)\\b",
+                                                "espec[ií]fic",
+                                                "\\bafo\\b",
+                                                "or[çc]ament",
+                                                "\\blrf\\b",
+                                                "receita",
+                                                "despesa",
+                                                "\\bppa\\b",
+                                                "\\bldo\\b",
+                                                "\\bloa\\b",
+                                                "cr[eé]ditos",
+                                                "ciclo",
+                                                "princ[ií]pios",
+                                                "t[eé]cnicas",
+                                                "finan[çc]as",
+                                                "fun[çc][õo]es\\s+do\\s+governo",
+                                                "contabil",
+                                                "transpar[eê]ncia",
+                                                "\\blgpd\\b",
+                                                "\\blai\\b"
+                                        ]
+                                },
+                                {
+                                        "id": "P3",
+                                        "nome": "P3 · Especializados",
+                                        "questoes": 40,
+                                        "peso": 1,
+                                        "minimoPct": 40,
+                                        "match": [
+                                                "^p3\\b",
+                                                "bloco\\s*(3|iii)\\b",
+                                                "especializ",
+                                                "auditoria",
+                                                "\\biia\\b",
+                                                "\\bnbc\\b",
+                                                "tr[eê]s\\s+linhas",
+                                                "riscos",
+                                                "amostragem",
+                                                "evid[eê]ncia",
+                                                "correi[çc]",
+                                                "ouvidoria",
+                                                "integridade",
+                                                "controle\\s+interno"
+                                        ]
+                                }
+                        ]
+                }
         },
         {
-          id: "abdi",
-          sigla: "ABDI",
-          nome: "Agência Brasileira de Desenvolvimento Industrial",
-          cargo: "API – Administrativo",
-          banca: "FGV",
-          cor: "#5856D6",
-          icone: "🏭",
-          cebraspeDefault: false,
-          objetivasUrl: "./bancos/abdi/objetivas.json",
-          discursivasUrl: null,
-          descricao: "Cadernos objetivos no padrão FGV · API – Administrativo"
+                "id": "abdi",
+                "sigla": "ABDI",
+                "nome": "Agência Brasileira de Desenvolvimento Industrial",
+                "cargo": "API - Administrativo",
+                "banca": "FGV",
+                "cor": "#5856D6",
+                "icone": "🏭",
+                "cebraspeDefault": false,
+                "objetivasUrl": "./bancos/abdi/objetivas.json",
+                "discursivasUrl": null,
+                "descricao": "Processo Seletivo Público ABDI (Edital nº 01/2026) — Prova Objetiva FGV (60 questões: 20 Gerais, 20 Institucionais, 20 Específicos).",
+                "permiteCebraspeRule": false,
+                "simulado": {
+                        "totalQuestoes": 60,
+                        "duracaoMinutos": 240,
+                        "escalas": [
+                                100,
+                                50,
+                                25
+                        ],
+                        "notaMinimaGlobalPct": 50,
+                        "blocos": [
+                                {
+                                        "id": "B1",
+                                        "nome": "Bloco I · Básicos",
+                                        "questoes": 20,
+                                        "peso": 1,
+                                        "minimoPct": 40,
+                                        "match": [
+                                                "bloco\\s*(1|i)\\b",
+                                                "b[aá]sic",
+                                                "portugu",
+                                                "l[ií]ngua",
+                                                "racioc[ií]nio",
+                                                "matem[aá]t",
+                                                "l[oó]gic",
+                                                "inform[aá]tic",
+                                                "an[aá]lise\\s+de\\s+dados",
+                                                "ingl[eê]s",
+                                                "atualidades"
+                                        ]
+                                },
+                                {
+                                        "id": "B2",
+                                        "nome": "Bloco II · Normativos ABDI",
+                                        "questoes": 20,
+                                        "peso": 1,
+                                        "minimoPct": 40,
+                                        "match": [
+                                                "bloco\\s*(2|ii)\\b",
+                                                "conhecimentos\\s+gerais",
+                                                "institucion",
+                                                "\\babdi\\b",
+                                                "\\brlc\\b",
+                                                "conv[eê]nio",
+                                                "ina\\s*0?7",
+                                                "c[oó]digo\\s+de\\s+[eé]tica",
+                                                "\\b[eé]tica\\b",
+                                                "planejamento\\s+estrat",
+                                                "estatuto",
+                                                "regimento",
+                                                "governan[çc]a",
+                                                "compliance",
+                                                "transpar[eê]ncia",
+                                                "\\blgpd\\b",
+                                                "\\blai\\b",
+                                                "inova[çc][aã]o",
+                                                "pol[ií]tica\\s+industrial"
+                                        ]
+                                },
+                                {
+                                        "id": "B3",
+                                        "nome": "Bloco III · Específicos Adm.",
+                                        "questoes": 20,
+                                        "peso": 1,
+                                        "minimoPct": 40,
+                                        "match": [
+                                                "bloco\\s*(3|iii)\\b",
+                                                "espec[ií]fic",
+                                                "administra",
+                                                "gest[aã]o",
+                                                "\\bafo\\b",
+                                                "or[çc]ament",
+                                                "finan[çc]as",
+                                                "contabil",
+                                                "licita",
+                                                "contrato",
+                                                "pessoas",
+                                                "processo",
+                                                "projeto",
+                                                "patrim[oô]nio",
+                                                "materiais",
+                                                "log[ií]stica",
+                                                "suprimento",
+                                                "direito",
+                                                "arquiv",
+                                                "compras"
+                                        ]
+                                }
+                        ]
+                }
         }
-      ];
+];
 
       const AVATARS = ["🛡️", "🦅", "🦉", "🎯", "⚡", "📚", "🧠", "🚀"];
 
@@ -2733,7 +3043,7 @@
       let state = {
         selectedModule: "ALL", filterBanca: "ALL", filterSubtopico: "ALL",
         filterTipo: "ALL", filterStatus: "ALL", filterLimit: "ALL",
-        mode: "study", cebraspeRule: false, shuffle: false, shuffleOptions: true, countdown: false,
+        mode: "study", cebraspeRule: false, shuffle: false, shuffleOptions: true, simScale: "100", simSmartPriority: true, countdown: false,
         theme: "light", fontScale: "normal", soundEnabled: true, focusMode: false,
         remoteUrl: "", autoLoadRemote: false
       };
@@ -2779,7 +3089,7 @@
         active: false, questions: [], index: 0,
         answers: {}, confirmed: {}, flagged: {}, struck: {}, optionOrder: {},
         combo: 0, maxCombo: 0, xpEarned: 0, xpAwardedIds: {},
-        elapsedSec: 0, limitSec: 0, timerId: null, reviewFilter: "all"
+        elapsedSec: 0, limitSec: 0, timerId: null, reviewFilter: "all", simuladoMeta: null, questionBlocks: {}
       };
 
       const $ = (id) => document.getElementById(id);
@@ -3098,7 +3408,9 @@
           xpEarned: session.xpEarned,
           xpAwardedIds: session.xpAwardedIds,
           elapsedSec: session.elapsedSec,
-          limitSec: session.limitSec
+          limitSec: session.limitSec,
+          simuladoMeta: session.simuladoMeta || null,
+          questionBlocks: session.questionBlocks || {}
         };
         await Storage.set("active_sessions_v2", savedSessionsMap);
       }
@@ -3136,7 +3448,7 @@
         if (!qs.length) { showToast("Questões da sessão não encontradas."); return; }
 
         state.mode = snap.mode === "exam" ? "exam" : "study";
-        state.cebraspeRule = !!snap.cebraspeRule;
+        state.cebraspeRule = isCebraspeExam(activeExam) && !!snap.cebraspeRule;
         stopTimer();
         lastSlideDir = "none";
         mapPage = 0; lastMapSyncIndex = -1;
@@ -3152,7 +3464,9 @@
           xpEarned: snap.xpEarned || 0,
           xpAwardedIds: Object.assign({}, snap.xpAwardedIds || {}),
           elapsedSec: snap.elapsedSec || 0, limitSec: snap.limitSec || 0,
-          timerId: null, reviewFilter: "all"
+          timerId: null, reviewFilter: "all",
+          simuladoMeta: snap.simuladoMeta || null,
+          questionBlocks: Object.assign({}, snap.questionBlocks || {})
         };
         showScreen("quiz");
         startTimer();
@@ -3172,7 +3486,9 @@
         state.filterBanca = "ALL";
         state.filterSubtopico = "ALL";
         state.filterTipo = "ALL";
-        state.cebraspeRule = typeof ep.cebraspeRule === "boolean" ? ep.cebraspeRule : !!exam.cebraspeDefault;
+        state.cebraspeRule = isCebraspeExam(exam) ? (typeof ep.cebraspeRule === "boolean" ? ep.cebraspeRule : !!exam.cebraspeDefault) : false;
+        state.simScale = ["100", "50", "25", "custom"].includes(String(ep.simScale || "")) ? String(ep.simScale) : "100";
+        state.simSmartPriority = typeof ep.simSmartPriority === "boolean" ? ep.simSmartPriority : true;
         state.shuffle = typeof ep.shuffle === "boolean" ? ep.shuffle : false;
         state.shuffleOptions = typeof ep.shuffleOptions === "boolean" ? ep.shuffleOptions : true;
         state.countdown = typeof ep.countdown === "boolean" ? ep.countdown : false;
@@ -3188,7 +3504,7 @@
             selectedModule: state.selectedModule, mode: state.mode,
             filterLimit: state.filterLimit, filterStatus: state.filterStatus,
             cebraspeRule: state.cebraspeRule, shuffle: state.shuffle, shuffleOptions: state.shuffleOptions,
-            countdown: state.countdown, remoteUrl: state.remoteUrl,
+            simScale: state.simScale, simSmartPriority: state.simSmartPriority, countdown: state.countdown, remoteUrl: state.remoteUrl,
             autoLoadRemote: state.autoLoadRemote
           };
         }
@@ -3476,14 +3792,307 @@
         syncControlsUI();
       }
 
-      function syncControlsUI() {
-        $("modeSegmented").setAttribute("data-pos", state.mode === "exam" ? "1" : "0");
-        $("segStudy").classList.toggle("active", state.mode === "study");
-        $("segExam").classList.toggle("active", state.mode === "exam");
-        $("chipCountdown").classList.toggle("hidden", state.mode !== "exam");
-        $("chipCebraspe").classList.toggle("active", state.cebraspeRule);
+            // ============================================================
+      // MOTOR INTELIGENTE: BANCA & SIMULADO PELO EDITAL
+      // ============================================================
+      function isCebraspeExam(exam = activeExam) {
+        if (!exam) return false;
+        if (typeof exam.permiteCebraspeRule === "boolean") return exam.permiteCebraspeRule;
+        return /cebraspe|cespe/i.test(String(exam.banca || ""));
+      }
+
+      function stripAccentsLower(s) {
+        return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+
+      function fmtDurationShort(mins) {
+        const m = Math.max(5, Math.round(Number(mins) || 0));
+        const h = Math.floor(m / 60), r = m % 60;
+        if (!h) return `${r}min`;
+        return `${h}h${String(r).padStart(2, "0")}`;
+      }
+
+      function getActiveBlueprint(exam = activeExam) {
+        const sim = exam?.simulado;
+        if (!sim || !Array.isArray(sim.blocos) || !sim.blocos.length) return null;
+        return sim;
+      }
+
+      function classifyQuestionBlock(q, blocos) {
+        if (!q || !Array.isArray(blocos) || !blocos.length) return null;
+        if (q.bloco) {
+          const qb = stripAccentsLower(q.bloco);
+          for (const b of blocos) {
+            if (qb === stripAccentsLower(b.id) || stripAccentsLower(b.nome).includes(qb)) return b.id;
+          }
+        }
+        const mod = stripAccentsLower(q.modulo);
+        const sub = stripAccentsLower(q.subtopico);
+        const roms = ["i", "ii", "iii", "iv", "v", "vi"];
+        for (let idx = 0; idx < blocos.length; idx++) {
+          const b = blocos[idx];
+          const bid = stripAccentsLower(b.id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const num = idx + 1;
+          const rom = roms[idx] || String(num);
+          const expRe = new RegExp("(^|\\b)(bloco\\s*(" + num + "|" + rom + ")|" + bid + ")(\\b|[\\s\\-:·])", "i");
+          if (expRe.test(mod)) return b.id;
+        }
+        let bestId = null, bestScore = 0;
+        for (const b of blocos) {
+          let sc = 0;
+          for (const pat of (b.match || [])) {
+            try {
+              const rx = new RegExp(stripAccentsLower(pat), "i");
+              if (rx.test(mod)) sc += 3;
+              if (rx.test(sub)) sc += 1;
+            } catch (_) {}
+          }
+          if (b.id === "B2" && /\b(abdi|rlc|ina\s*0?7|convenio)/i.test(mod + " " + sub)) sc += 5;
+          if (sc > bestScore) { bestScore = sc; bestId = b.id; }
+        }
+        return bestId;
+      }
+
+      function scaleQuotasHamilton(blocos, pct) {
+        const totalBase = blocos.reduce((acc, b) => acc + (Number(b.questoes) || 0), 0);
+        const targetTotal = Math.max(1, Math.round((totalBase * pct) / 100));
+        const exacts = blocos.map((b, idx) => {
+          const exact = ((Number(b.questoes) || 0) * pct) / 100;
+          const floor = Math.floor(exact);
+          return { idx, floor, rem: exact - floor };
+        });
+        let used = exacts.reduce((acc, x) => acc + x.floor, 0);
+        exacts.sort((a, b) => b.rem - a.rem || a.idx - b.idx);
+        let cursor = 0;
+        while (used < targetTotal && exacts.length) {
+          exacts[cursor % exacts.length].floor++;
+          used++;
+          cursor++;
+        }
+        const out = new Array(blocos.length).fill(0);
+        for (const x of exacts) out[x.idx] = x.floor;
+        return { targetTotal, quotas: out };
+      }
+
+      function pickStratifiedFromPool(pool, count, smartPriority) {
+        if (count <= 0 || !pool.length) return [];
+        const byMod = new Map();
+        for (const q of pool) {
+          const key = q.modulo || "Geral";
+          if (!byMod.has(key)) byMod.set(key, []);
+          byMod.get(key).push(q);
+        }
+        let groupsMap = byMod;
+        if (byMod.size === 1) {
+          const bySub = new Map();
+          for (const q of pool) {
+            const key = q.subtopico || "Geral";
+            if (!bySub.has(key)) bySub.set(key, []);
+            bySub.get(key).push(q);
+          }
+          groupsMap = bySub;
+        }
+        const queues = shuffle(Array.from(groupsMap.values())).map((arr) => {
+          if (!smartPriority) return shuffle(arr);
+          const unseen = shuffle(arr.filter((q) => !profile.history?.[q.id]));
+          const wrong = shuffle(arr.filter((q) => profile.history?.[q.id]?.lastOk === false));
+          const everWrong = shuffle(arr.filter((q) => profile.history?.[q.id]?.lastOk === true && wasEverWrong(q.id)));
+          const rest = shuffle(arr.filter((q) => profile.history?.[q.id]?.lastOk === true && !wasEverWrong(q.id)));
+          return [...unseen, ...wrong, ...everWrong, ...rest];
+        });
+        const picked = [];
+        let progress = true;
+        while (picked.length < count && progress) {
+          progress = false;
+          for (const qList of queues) {
+            if (picked.length >= count) break;
+            if (qList.length) {
+              picked.push(qList.shift());
+              progress = true;
+            }
+          }
+        }
+        return picked;
+      }
+
+      function buildSimuladoPlan(exam, scalePct, smartPriority, actuallyPick = false) {
+        const sim = getActiveBlueprint(exam);
+        if (!sim || !allQuestions.length) return null;
+        const pct = Math.max(10, Math.min(100, parseInt(scalePct, 10) || 100));
+        const blocos = sim.blocos;
+        const { targetTotal, quotas } = scaleQuotasHamilton(blocos, pct);
+        const durationMin = Math.max(15, Math.round(((Number(sim.duracaoMinutos) || targetTotal * 3) * pct) / 100));
+
+        const pools = new Map(blocos.map((b) => [b.id, []]));
+        const generalPool = [];
+        for (const q of allQuestions) {
+          const bid = classifyQuestionBlock(q, blocos);
+          if (bid && pools.has(bid)) pools.get(bid).push(q);
+          else generalPool.push(q);
+        }
+
+        const plan = blocos.map((b, i) => {
+          const avail = pools.get(b.id).length;
+          const target = quotas[i];
+          const take = Math.min(target, avail);
+          return {
+            id: b.id, nome: b.nome, peso: Number(b.peso) || 1,
+            minimoPct: Number(b.minimoPct) || 0,
+            target, available: avail, take, extraFromOther: 0
+          };
+        });
+
+        let deficit = targetTotal - plan.reduce((a, r) => a + r.take, 0);
+        let redistributed = false;
+        let generalTake = 0;
+
+        if (deficit > 0 && generalPool.length > 0) {
+          generalTake = Math.min(deficit, generalPool.length);
+          deficit -= generalTake;
+          redistributed = true;
+        }
+
+        if (deficit > 0) {
+          let moved = true;
+          while (deficit > 0 && moved) {
+            moved = false;
+            for (const row of plan) {
+              if (deficit <= 0) break;
+              if (row.take < row.available) {
+                row.take++;
+                row.extraFromOther++;
+                deficit--;
+                moved = true;
+                redistributed = true;
+              }
+            }
+          }
+        }
+
+        const totalSelected = plan.reduce((a, r) => a + r.take, 0) + generalTake;
+        let questions = [];
+        const questionBlocks = {};
+
+        if (actuallyPick) {
+          for (const row of plan) {
+            if (row.take <= 0) continue;
+            const chosen = pickStratifiedFromPool(pools.get(row.id), row.take, smartPriority);
+            for (const q of chosen) {
+              questions.push(q);
+              questionBlocks[q.id] = { id: row.id, nome: row.nome, peso: row.peso, minimoPct: row.minimoPct };
+            }
+          }
+          if (generalTake > 0) {
+            const chosenGen = pickStratifiedFromPool(generalPool, generalTake, smartPriority);
+            for (const q of chosenGen) {
+              questions.push(q);
+              questionBlocks[q.id] = { id: "GERAL", nome: "Demais Cadernos", peso: 1, minimoPct: 0 };
+            }
+          }
+        }
+
+        return {
+          examId: exam.id,
+          examSigla: exam.sigla,
+          banca: exam.banca,
+          scalePct: pct,
+          totalTarget: targetTotal,
+          totalSelected,
+          durationMin,
+          notaMinimaGlobalPct: Number(sim.notaMinimaGlobalPct) || 50,
+          blocosPlan: plan,
+          generalTake,
+          redistributed,
+          questions,
+          questionBlocks
+        };
+      }
+
+      function renderSimuladoBlueprintCard(plan) {
+        const card = $("simuladoBlueprintCard");
+        if (!card) return;
+        if (!plan) {
+          card.innerHTML = `<div class="sim-bp-note">Importe questões neste concurso para montar o Simulado pelo edital.</div>`;
+          return;
+        }
+        const rowsHtml = plan.blocosPlan.map((r) => {
+          const dotCls = r.take === 0 ? "empty" : (r.take < r.target ? "warn" : "");
+          const extraTxt = r.extraFromOther > 0 ? ` (+${r.extraFromOther})` : "";
+          const ratioTxt = r.take < r.target ? `${r.take}/${r.target}q` : `${r.take}q${extraTxt}`;
+          return `
+            <div class="sim-bp-row">
+              <span class="sim-bp-name"><i class="sim-dot ${dotCls}"></i>${esc(r.nome)}</span>
+              <span class="sim-bp-qty tabular">${ratioTxt} <small>(${r.available} disp.)</small></span>
+            </div>
+          `;
+        }).join("") + (plan.generalTake > 0 ? `
+          <div class="sim-bp-row">
+            <span class="sim-bp-name"><i class="sim-dot warn"></i>Demais cadernos</span>
+            <span class="sim-bp-qty tabular">${plan.generalTake}q</span>
+          </div>
+        ` : "");
+
+        const noteText = plan.totalSelected < plan.totalTarget
+          ? `Acervo atual tem ${plan.totalSelected} de ${plan.totalTarget} questões previstas. Conforme novos cadernos entrarem, o simulado preenche automaticamente.`
+          : plan.redistributed
+            ? `⚡ Compensação automática aplicada nos blocos disponíveis para manter ${plan.totalSelected} questões no simulado.`
+            : `Composição fiel ao edital (${plan.scalePct}% · ${plan.totalSelected}q). Sorteio aleatório equilibrado entre matérias a cada tentativa.`;
+
+        card.innerHTML = `
+          <div class="sim-bp-head">
+            <strong>📋 Edital ${esc(plan.examSigla)} · ${plan.scalePct}% (${plan.totalSelected}q)</strong>
+            <span class="sim-bp-badge tabular">⏱ ${fmtDurationShort(plan.durationMin)} · ${esc(plan.banca)}</span>
+          </div>
+          <div class="sim-bp-rows">${rowsHtml}</div>
+          <div class="sim-bp-note ${plan.redistributed || plan.totalSelected < plan.totalTarget ? "warn" : ""}">${esc(noteText)}</div>
+        `;
+      }
+
+function syncControlsUI() {
+        const isExam = state.mode === "exam";
+        const cebAllowed = isCebraspeExam(activeExam);
+        if (!cebAllowed) state.cebraspeRule = false;
+
+        const sim = getActiveBlueprint(activeExam);
+        const useEditalSim = isExam && Boolean(sim) && state.simScale !== "custom";
+
+        $("modeSegmented").setAttribute("data-pos", isExam ? "1" : "0");
+        $("segStudy").classList.toggle("active", !isExam);
+        $("segExam").classList.toggle("active", isExam);
+
+        // Regra Cebraspe (-1) só aparece quando a banca do concurso é Cebraspe
+        $("chipCebraspe").classList.toggle("hidden", !cebAllowed);
+        $("chipCebraspe").classList.toggle("active", cebAllowed && state.cebraspeRule);
+
+        // Escala proporcional do Simulado vs Quantidade livre
+        $("simuladoScaleBar").classList.toggle("hidden", !(isExam && sim));
+        $("simuladoBlueprintCard").classList.toggle("hidden", !useEditalSim);
+        $("qtyPills").classList.toggle("hidden", useEditalSim);
+
+        if (sim) {
+          const t100 = sim.totalQuestoes || sim.blocos.reduce((a, b) => a + (Number(b.questoes) || 0), 0);
+          $("simScaleLbl100").textContent = `${t100}q · ${fmtDurationShort(sim.duracaoMinutos)}`;
+          $("simScaleLbl50").textContent = `${Math.round(t100 * 0.5)}q · ${fmtDurationShort(sim.duracaoMinutos * 0.5)}`;
+          $("simScaleLbl25").textContent = `${Math.round(t100 * 0.25)}q · ${fmtDurationShort(sim.duracaoMinutos * 0.25)}`;
+          $("simuladoScaleBar").querySelectorAll(".sim-scale-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-sim-scale") === state.simScale);
+          });
+        }
+
+        // No Simulado pelo Edital, oculta filtros manuais e mostra controles próprios
+        $("chipUnseenOnly").classList.toggle("hidden", useEditalSim);
+        $("chipEverWrongOnly").classList.toggle("hidden", useEditalSim);
+        $("chipShuffle").classList.toggle("hidden", useEditalSim);
+        $("chipSmartSim").classList.toggle("hidden", !useEditalSim);
+        $("chipSmartSim").classList.toggle("active", state.simSmartPriority);
+        $("chipCountdown").classList.toggle("hidden", !isExam);
+
+        const filtInline = document.querySelector(".filters-inline");
+        if (filtInline) filtInline.classList.toggle("hidden", useEditalSim);
+        $("btnOpenFiltersMobile").classList.toggle("hidden", useEditalSim);
+
         $("chipShuffle").classList.toggle("active", state.shuffle);
-        $("chipShuffleOpts").classList.toggle("active", state.shuffleOptions);
+        if ($("chipShuffleOpts")) $("chipShuffleOpts").classList.toggle("active", state.shuffleOptions);
         $("chipCountdown").classList.toggle("active", state.countdown);
 
         const unseenScope = getUnseenScopeQuestions();
@@ -3517,10 +4126,23 @@
         $("btnSprint5D").disabled = filtered.length === 0;
         $("btnSprint5M").disabled = filtered.length === 0;
 
-        const count = state.filterLimit === "ALL" ? filtered.length : Math.min(filtered.length, parseInt(state.filterLimit, 10));
-        const modeLabel = state.mode === "study" ? "Estudo" : "Simulado";
-        const txt = count === 0 ? "Nenhuma questão nos filtros" : `Iniciar ${modeLabel} · ${count} ${count === 1 ? "questão" : "questões"}`;
-        ["btnStartQuizD", "btnStartQuizM"].forEach((id) => { $(id).disabled = count === 0; $(id).textContent = txt; });
+        if (useEditalSim) {
+          const plan = buildSimuladoPlan(activeExam, state.simScale, state.simSmartPriority, false);
+          renderSimuladoBlueprintCard(plan);
+          const durTxt = plan ? fmtDurationShort(plan.durationMin) : "2m/q";
+          $("chipCountdown").textContent = `⏳ Timer ${durTxt}`;
+          const cnt = plan ? plan.totalSelected : 0;
+          const txt = cnt === 0
+            ? "Sem questões no banco"
+            : `Iniciar Simulado ${plan.scalePct}% · ${cnt} ${cnt === 1 ? "questão" : "questões"}`;
+          ["btnStartQuizD", "btnStartQuizM"].forEach((id) => { $(id).disabled = cnt === 0; $(id).textContent = txt; });
+        } else {
+          $("chipCountdown").textContent = "⏳ Timer 2m/q";
+          const count = state.filterLimit === "ALL" ? filtered.length : Math.min(filtered.length, parseInt(state.filterLimit, 10));
+          const modeLabel = isExam ? "Simulado" : "Estudo";
+          const txt = count === 0 ? "Nenhuma questão nos filtros" : `Iniciar ${modeLabel} · ${count} ${count === 1 ? "questão" : "questões"}`;
+          ["btnStartQuizD", "btnStartQuizM"].forEach((id) => { $(id).disabled = count === 0; $(id).textContent = txt; });
+        }
       }
 
       function updateStorageUI() {
@@ -3603,12 +4225,41 @@
       }
 
       function startSession(customQs = null, forceShuffle = false) {
-        let qs = customQs ? customQs.slice() : getFilteredQuestions();
-        if (!qs.length) { showToast("Nenhuma questão disponível."); return; }
-        if (state.shuffle || forceShuffle) qs = shuffle(qs);
-        if (!customQs && state.filterLimit !== "ALL") {
-          const lim = parseInt(state.filterLimit, 10);
-          if (lim > 0 && qs.length > lim) qs = qs.slice(0, lim);
+        if (!isCebraspeExam(activeExam)) state.cebraspeRule = false;
+        const sim = getActiveBlueprint(activeExam);
+        const useEditalSim = !customQs && state.mode === "exam" && Boolean(sim) && state.simScale !== "custom";
+
+        let qs = [];
+        let simuladoMeta = null;
+        let questionBlocks = {};
+        let limitSec = 0;
+
+        if (useEditalSim) {
+          const plan = buildSimuladoPlan(activeExam, state.simScale, state.simSmartPriority, true);
+          if (!plan || !plan.questions.length) { showToast("Nenhuma questão disponível para o simulado."); return; }
+          qs = plan.questions;
+          questionBlocks = plan.questionBlocks;
+          simuladoMeta = {
+            examId: plan.examId,
+            examSigla: plan.examSigla,
+            banca: plan.banca,
+            scalePct: plan.scalePct,
+            totalTarget: plan.totalTarget,
+            totalSelected: plan.totalSelected,
+            durationMin: plan.durationMin,
+            notaMinimaGlobalPct: plan.notaMinimaGlobalPct,
+            blocosPlan: plan.blocosPlan
+          };
+          limitSec = state.countdown ? plan.durationMin * 60 : 0;
+        } else {
+          qs = customQs ? customQs.slice() : getFilteredQuestions();
+          if (!qs.length) { showToast("Nenhuma questão disponível."); return; }
+          if (state.shuffle || forceShuffle) qs = shuffle(qs);
+          if (!customQs && state.filterLimit !== "ALL") {
+            const lim = parseInt(state.filterLimit, 10);
+            if (lim > 0 && qs.length > lim) qs = qs.slice(0, lim);
+          }
+          limitSec = state.mode === "exam" && state.countdown ? qs.length * 120 : 0;
         }
 
         stopTimer();
@@ -3617,10 +4268,11 @@
         session = {
           active: true, questions: qs, index: 0,
           answers: {}, confirmed: {}, flagged: {}, struck: {},
-          optionOrder: buildOptionOrderMap(qs),
+          optionOrder: typeof buildOptionOrderMap === "function" ? buildOptionOrderMap(qs) : {},
           combo: 0, maxCombo: 0, xpEarned: 0, xpAwardedIds: {},
-          elapsedSec: 0, limitSec: state.mode === "exam" && state.countdown ? qs.length * 120 : 0,
-          timerId: null, reviewFilter: "all"
+          elapsedSec: 0, limitSec,
+          timerId: null, reviewFilter: "all",
+          simuladoMeta, questionBlocks
         };
 
         showScreen("quiz");
@@ -3815,7 +4467,8 @@
         const struckMap = session.struck[q.id] || {};
         const flagged = !!session.flagged[q.id];
 
-        const metaParts = [q.modulo, q.orgao, q.subtopico].filter(Boolean);
+        const qBlk = session.questionBlocks?.[q.id]?.nome || "";
+        const metaParts = [qBlk, q.modulo, q.orgao, q.subtopico].filter(Boolean);
         $("qMetaText").innerHTML = `<strong>${esc(q.banca)}</strong> · ${esc(metaParts.join(" · "))}`;
 
         $("btnFlagQuestion").classList.toggle("flagged", flagged);
@@ -3992,9 +4645,12 @@
         const pctNet = total ? Math.round((Math.max(0, net) / total) * 100) : 0;
         const mainPct = state.cebraspeRule ? pctNet : pctRaw;
 
-        const modLabel = new Set(session.questions.map((q) => q.modulo)).size === 1
-          ? session.questions[0].modulo
-          : (state.selectedModule === "ALL" ? "Treino Misto" : state.selectedModule);
+        const isSimEdital = Boolean(session.simuladoMeta);
+        const modLabel = isSimEdital
+          ? `Simulado ${session.simuladoMeta.scalePct}% (${session.simuladoMeta.examSigla})`
+          : (new Set(session.questions.map((q) => q.modulo)).size === 1
+            ? session.questions[0].modulo
+            : (state.selectedModule === "ALL" ? "Treino Misto" : state.selectedModule));
 
         profile.sessions.unshift({
           date: new Date().toISOString(),
@@ -4012,13 +4668,15 @@
         $("resHeadline").textContent = mainPct >= 85 ? "Excelente Desempenho" : mainPct >= 70 ? "Bom Resultado" : "Hora de Revisar";
         $("resSubtitle").textContent = `${activeExam ? activeExam.sigla + " · " : ""}${modLabel} · ${fmtTime(session.elapsedSec)} · +${session.xpEarned} XP · ${state.cebraspeRule ? "Critério Cebraspe (-1)" : "Pontuação padrão"}`;
 
+        const avgSec = total ? Math.round(session.elapsedSec / total) : 0;
         const kpis = [
           { v: `${mainPct}%`, l: state.cebraspeRule ? "Líquido (%)" : "Aproveitamento", c: mainPct >= 70 ? "var(--green-ink)" : mainPct >= 50 ? "var(--orange)" : "var(--red)" },
           { v: hits, l: "Acertos", c: "var(--green-ink)" },
           { v: misses, l: "Erros", c: "var(--red)" },
-          { v: `${session.maxCombo}x`, l: "Melhor Sequência", c: "var(--orange)" }
+          { v: fmtTime(avgSec), l: "Ritmo / questão", c: "var(--blue)" }
         ];
         if (state.cebraspeRule) kpis.unshift({ v: `${net}/${total}`, l: "Nota Líquida", c: net >= 0 ? "var(--blue)" : "var(--red)" });
+        else kpis.push({ v: `${session.maxCombo}x`, l: "Melhor Sequência", c: "var(--orange)" });
 
         $("resMetricsGrid").innerHTML = kpis.map((k) => `<div class="kpi-tile"><div class="kpi-val tabular" style="color:${k.c};">${k.v}</div><div class="kpi-lbl">${k.l}</div></div>`).join("");
 
@@ -4039,6 +4697,56 @@
             return `<div class="bar-row"><div class="bar-head"><span>${esc(name)}</span><span class="tabular">${s.hits}/${s.total} (${p}%)</span></div><div class="bar-track"><div class="bar-fill ${c}" style="width:${p}%;"></div></div></div>`;
           }).join("");
         };
+        const blkWrap = $("resBlocksWrap");
+        if (isSimEdital && blkWrap) {
+          const blkMap = new Map();
+          for (const q of session.questions) {
+            const bi = session.questionBlocks?.[q.id] || { id: "GERAL", nome: "Demais Cadernos", peso: 1, minimoPct: 0 };
+            if (!blkMap.has(bi.id)) blkMap.set(bi.id, { ...bi, total: 0, hits: 0, misses: 0 });
+            const st = blkMap.get(bi.id);
+            st.total++;
+            const ans = session.answers[q.id];
+            if (ans && ans === q.gabarito) st.hits++;
+            else if (ans) st.misses++;
+          }
+          const rows = Array.from(blkMap.values());
+          const minGlobal = session.simuladoMeta.notaMinimaGlobalPct || 50;
+          let allBlocksPass = true;
+          const rowsHtml = rows.map((b) => {
+            const score = state.cebraspeRule ? Math.max(0, b.hits - b.misses) : b.hits;
+            const pct = b.total ? Math.round((score / b.total) * 100) : 0;
+            const minP = b.minimoPct || 0;
+            const okMin = minP <= 0 || pct >= minP;
+            if (!okMin) allBlocksPass = false;
+            const c = pct >= 75 ? "high" : pct >= (minP || 50) ? "mid" : "low";
+            const scoreLbl = state.cebraspeRule ? `${b.hits - b.misses}/${b.total} líq. (${pct}%)` : `${b.hits}/${b.total} (${pct}%)`;
+            return `
+              <div class="bar-row">
+                <div class="bar-head"><span>${esc(b.nome)}</span><span class="tabular">${scoreLbl}</span></div>
+                <div class="bar-track"><div class="bar-fill ${c}" style="width:${pct}%;"></div></div>
+                <div class="res-block-meta">
+                  <span>${b.hits} certas · ${b.misses} erradas · ${b.total - b.hits - b.misses} em branco</span>
+                  ${minP > 0 ? `<span class="${okMin ? "ok" : "fail"}">${okMin ? `✓ Mín. ${minP}%` : `✕ Abaixo de ${minP}%`}</span>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("");
+          const passed = mainPct >= minGlobal && allBlocksPass;
+          const verdictHtml = `
+            <div class="res-verdict-pill ${passed ? "pass" : "fail"}">
+              ${passed
+                ? `✓ Simulação: Aprovado (corte global ${minGlobal}% + mínimos por bloco)`
+                : `✕ Simulação: Abaixo do corte (${mainPct < minGlobal ? `global ${mainPct}% < ${minGlobal}%` : "bloco abaixo do mínimo"})`}
+            </div>
+          `;
+          $("resByBlock").innerHTML = verdictHtml + rowsHtml;
+          blkWrap.classList.remove("hidden");
+          $("btnRestartSame").textContent = `Novo Simulado ${session.simuladoMeta.scalePct}%`;
+        } else if (blkWrap) {
+          blkWrap.classList.add("hidden");
+          $("btnRestartSame").textContent = "Refazer Caderno";
+        }
+
         drawBars(modStats, $("resByModule"));
         drawBars(subStats, $("resBySubtopic"));
 
@@ -4498,6 +5206,20 @@
           state.filterLimit = b.getAttribute("data-qty"); Sound.play("tap"); syncControlsUI(); await savePrefs();
         }));
 
+        $("simuladoScaleBar").querySelectorAll(".sim-scale-btn").forEach((b) => b.addEventListener("click", async () => {
+          state.simScale = b.getAttribute("data-sim-scale") || "100";
+          Sound.play("tap");
+          syncControlsUI();
+          await savePrefs();
+        }));
+
+        $("chipSmartSim").addEventListener("click", async () => {
+          state.simSmartPriority = !state.simSmartPriority;
+          Sound.play("tap");
+          syncControlsUI();
+          await savePrefs();
+        });
+
         const syncFilter = (k, v) => {
           state[k] = v;
           const map = { filterBanca: ["filterBanca", "mFilterBanca"], filterSubtopico: ["filterSubtopico", "mFilterSubtopico"], filterTipo: ["filterTipo", "mFilterTipo"], filterStatus: ["filterStatus", "mFilterStatus"] };
@@ -4644,7 +5366,7 @@
         }, { passive: true });
 
         $("btnBackHomeFromRes").addEventListener("click", () => { renderHome(); showScreen("home"); });
-        $("btnRestartSame").addEventListener("click", () => startSession(session.questions));
+        $("btnRestartSame").addEventListener("click", () => { if (session.simuladoMeta) startSession(null, false); else startSession(session.questions); });
         $("btnRetryWrong").addEventListener("click", () => { const w = session.questions.filter((q) => session.answers[q.id] !== q.gabarito); if (w.length) startSession(w); });
         $("reviewFilters").querySelectorAll("[data-rfilter]").forEach((b) => b.addEventListener("click", () => { session.reviewFilter = b.getAttribute("data-rfilter"); updateReviewButtons(); renderReviewList(); }));
 

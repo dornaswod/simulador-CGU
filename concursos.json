@@ -10,7 +10,94 @@
     "cebraspeDefault": true,
     "objetivasUrl": "./bancos/cgu/objetivas.json",
     "discursivasUrl": "./bancos/cgu/discursivas.json",
-    "descricao": "Auditoria, AFO, LRF, Adm. Pública e Transparência"
+    "descricao": "Auditoria, AFO, LRF, Adm. Pública e Transparência",
+    "permiteCebraspeRule": true,
+    "simulado": {
+      "totalQuestoes": 120,
+      "duracaoMinutos": 240,
+      "escalas": [
+        100,
+        50,
+        25
+      ],
+      "notaMinimaGlobalPct": 50,
+      "blocos": [
+        {
+          "id": "P1",
+          "nome": "P1 · Básicos",
+          "questoes": 30,
+          "peso": 1,
+          "minimoPct": 30,
+          "match": [
+            "^p1\\b",
+            "bloco\\s*(1|i)\\b",
+            "b[aá]sic",
+            "portugu",
+            "ingl[eê]s",
+            "administra[çc][aã]o\\s+p[uú]blica",
+            "pol[ií]ticas\\s+p[uú]blicas",
+            "direito\\s+(constitucional|administrativo)",
+            "governan[çc]a",
+            "accountability",
+            "reformas",
+            "modelos\\s+de\\s+administra"
+          ]
+        },
+        {
+          "id": "P2",
+          "nome": "P2 · Específicos",
+          "questoes": 50,
+          "peso": 1,
+          "minimoPct": 40,
+          "match": [
+            "^p2\\b",
+            "bloco\\s*(2|ii)\\b",
+            "espec[ií]fic",
+            "\\bafo\\b",
+            "or[çc]ament",
+            "\\blrf\\b",
+            "receita",
+            "despesa",
+            "\\bppa\\b",
+            "\\bldo\\b",
+            "\\bloa\\b",
+            "cr[eé]ditos",
+            "ciclo",
+            "princ[ií]pios",
+            "t[eé]cnicas",
+            "finan[çc]as",
+            "fun[çc][õo]es\\s+do\\s+governo",
+            "contabil",
+            "transpar[eê]ncia",
+            "\\blgpd\\b",
+            "\\blai\\b"
+          ]
+        },
+        {
+          "id": "P3",
+          "nome": "P3 · Especializados",
+          "questoes": 40,
+          "peso": 1,
+          "minimoPct": 40,
+          "match": [
+            "^p3\\b",
+            "bloco\\s*(3|iii)\\b",
+            "especializ",
+            "auditoria",
+            "\\biia\\b",
+            "\\bnbc\\b",
+            "tr[eê]s\\s+linhas",
+            "riscos",
+            "amostragem",
+            "evid[eê]ncia",
+            "correi[çc]",
+            "ouvidoria",
+            "integridade",
+            "controle\\s+interno"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "abdi",
@@ -23,6 +110,96 @@
     "cebraspeDefault": false,
     "objetivasUrl": "./bancos/abdi/objetivas.json",
     "discursivasUrl": null,
-    "descricao": "Processo Seletivo Público ABDI (Edital nº 01/2026) — Prova Objetiva FGV (60 questões: 20 Gerais, 20 Institucionais, 20 Específicos)."
+    "descricao": "Processo Seletivo Público ABDI (Edital nº 01/2026) — Prova Objetiva FGV (60 questões: 20 Gerais, 20 Institucionais, 20 Específicos).",
+    "permiteCebraspeRule": false,
+    "simulado": {
+      "totalQuestoes": 60,
+      "duracaoMinutos": 240,
+      "escalas": [
+        100,
+        50,
+        25
+      ],
+      "notaMinimaGlobalPct": 50,
+      "blocos": [
+        {
+          "id": "B1",
+          "nome": "Bloco I · Básicos",
+          "questoes": 20,
+          "peso": 1,
+          "minimoPct": 40,
+          "match": [
+            "bloco\\s*(1|i)\\b",
+            "b[aá]sic",
+            "portugu",
+            "l[ií]ngua",
+            "racioc[ií]nio",
+            "matem[aá]t",
+            "l[oó]gic",
+            "inform[aá]tic",
+            "an[aá]lise\\s+de\\s+dados",
+            "ingl[eê]s",
+            "atualidades"
+          ]
+        },
+        {
+          "id": "B2",
+          "nome": "Bloco II · Normativos ABDI",
+          "questoes": 20,
+          "peso": 1,
+          "minimoPct": 40,
+          "match": [
+            "bloco\\s*(2|ii)\\b",
+            "conhecimentos\\s+gerais",
+            "institucion",
+            "\\babdi\\b",
+            "\\brlc\\b",
+            "conv[eê]nio",
+            "ina\\s*0?7",
+            "c[oó]digo\\s+de\\s+[eé]tica",
+            "\\b[eé]tica\\b",
+            "planejamento\\s+estrat",
+            "estatuto",
+            "regimento",
+            "governan[çc]a",
+            "compliance",
+            "transpar[eê]ncia",
+            "\\blgpd\\b",
+            "\\blai\\b",
+            "inova[çc][aã]o",
+            "pol[ií]tica\\s+industrial"
+          ]
+        },
+        {
+          "id": "B3",
+          "nome": "Bloco III · Específicos Adm.",
+          "questoes": 20,
+          "peso": 1,
+          "minimoPct": 40,
+          "match": [
+            "bloco\\s*(3|iii)\\b",
+            "espec[ií]fic",
+            "administra",
+            "gest[aã]o",
+            "\\bafo\\b",
+            "or[çc]ament",
+            "finan[çc]as",
+            "contabil",
+            "licita",
+            "contrato",
+            "pessoas",
+            "processo",
+            "projeto",
+            "patrim[oô]nio",
+            "materiais",
+            "log[ií]stica",
+            "suprimento",
+            "direito",
+            "arquiv",
+            "compras"
+          ]
+        }
+      ]
+    }
   }
 ]
